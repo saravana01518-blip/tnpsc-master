@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext is denied by default on Android 9+. Two things here need it during
+  development, and nothing else does:
+
+    localhost   the origin Capacitor serves the app from (androidScheme: http)
+    10.0.2.2    the Android emulator's alias for the development machine, where
+                the Node API runs
+    10.0.3.2    the same thing under Genymotion
+
+  Add your LAN IP here if you test on a physical phone over Wi-Fi. Once the API
+  is behind real HTTPS, the 10.0.x.x entries should come out.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <domain includeSubdomains="true">10.0.3.2</domain>
+        <!-- This development machine on Wi-Fi. Change it when the laptop's
+             address changes, and set VITE_API_BASE_URL in app/.env to match. -->
+        <domain includeSubdomains="true">10.99.255.64</domain>
+    </domain-config>
+
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

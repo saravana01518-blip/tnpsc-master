@@ -1,0 +1,228 @@
+import { useEffect, useState } from 'react';
+import { api, setSessionExpiredHandler } from './apiClient';
+import type { QuizType, User } from './api';
+import { applyPalette } from './theme';
+import type { Lang } from './i18n';
+import { LoginScreen } from './screens/LoginScreen';
+import { RegisterScreen } from './screens/RegisterScreen';
+import { ForgotPasswordScreen } from './screens/ForgotPasswordScreen';
+import { AdminLoginScreen } from './screens/AdminLoginScreen';
+import { ConnectedScreen } from './screens/ConnectedScreen';
+import { BrowseScreen } from './screens/BrowseScreen';
+import { ProfileScreen } from './screens/ProfileScreen';
+import { QuizFlow } from './quiz/QuizFlow';
+import { AdminApp } from './admin/AdminApp';
+
+type Screen = 'login' | 'register' | 'forgot' | 'adminLogin';
+
+export default function App() {
+  const [user, setUser] = useState<User | null>(null);
+  const [screen, setScreen] = useState<Screen>('login');
+  const [lang, setLang] = useState<Lang>('en');
+  const [dark, setDark] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [quiz, setQuiz] = useState<{
+    // Null for the exam-wide modes (daily challenge, revision), which are not
+    // filed under a subject.
+    subjectId: string | null;
+    topicId?: number | null;
+    quizType: QuizType;
+  } | null>(null);
+  // Where the learner is in exam -> subject -> unit -> topic. Null = home.
+  const [browse, setBrowse] = useState<{
+    subjectId: string;
+    // Both languages, not the resolved string: the browse screen carries its
+    // own language toggle, so a name resolved at tap time would stay stale in
+    // the header after switching.
+    subjectName: { en: string; ta: string };
+    unitIndex?: number;
+  } | null>(null);
+  const [quizType, setQuizType] = useState<QuizType>('PRACTICE');
+  const [booting, setBooting] = useState(true);
+
+  useEffect(() => applyPalette(dark), [dark]);
+
+  // A stored token means the learner never sees the login screen again until it
+  // expires — so the launch path is: read token, ask who it belongs to, go home.
+  useEffect(() => {
+    setSessionExpiredHandler(() => {
+      setUser(null);
+      setScreen('login');
+    });
+
+    (async () => {
+      try {
+        if (await api.isSignedIn()) setUser(await api.me());
+      } catch {
+        // Token gone stale while the app was closed; the login screen is correct.
+      } finally {
+        setBooting(false);
+      }
+    })();
+  }, []);
+
+  // Once signed in, follow the learner's saved language and theme.
+  useEffect(() => {
+    if (!user) return;
+    api
+      .preferences()
+      .then((p) => {
+        if (p.languageMode === 'TA') setLang('ta');
+        setDark(p.darkMode);
+      })
+      .catch(() => {
+        /* defaults are fine */
+      });
+  }, [user]);
+
+  // Signed out, the toggles are local to the session. Signed in, they belong to
+  // the learner, so they follow them to their next device — the columns are
+  // already there in user_preferences.
+  const changeLang = (next: Lang) => {
+    setLang(next);
+    if (user) {
+      api.savePreferences({ languageMode: next === 'ta' ? 'TA' : 'EN' }).catch(() => {});
+    }
+  };
+
+  const changeDark = (next: boolean) => {
+    setDark(next);
+    if (user) api.savePreferences({ darkMode: next }).catch(() => {});
+  };
+
+  if (booting) return <div style={{ minHeight: '100vh', background: 'var(--tm-page-bg)' }} />;
+
+  if (user) {
+    const logout = async () => {
+      await api.logout();
+      setUser(null);
+      setProfileOpen(false);
+      setScreen('login');
+    };
+
+    // An admin signs in through the same login as everyone else; the role on
+    // their account decides which app they land in. Profile and logout stay
+    // shared, so there is one account screen rather than two.
+    if (user.role === 'ADMIN' && !profileOpen) {
+      return (
+        <AdminApp
+          user={user}
+          lang={lang}
+          onOpenProfile={() => setProfileOpen(true)}
+          onLogout={logout}
+        />
+      );
+    }
+
+    if (quiz) {
+      return (
+        <QuizFlow
+          examId={user.targetExamId ?? 'g4'}
+          subjectId={quiz.subjectId}
+          topicId={quiz.topicId ?? null}
+          quizType={quiz.quizType}
+          lang={lang}
+          setLang={changeLang}
+          onExit={() => {
+            setQuiz(null);
+            setBrowse(null);
+          }}
+        />
+      );
+    }
+
+    if (browse) {
+      return (
+        <BrowseScreen
+          subjectId={browse.subjectId}
+          subjectName={browse.subjectName}
+          unitIndex={browse.unitIndex}
+          lang={lang}
+          setLang={changeLang}
+          quizType={quizType}
+          setQuizType={setQuizType}
+          onOpenUnit={(unitIndex) => setBrowse({ ...browse, unitIndex })}
+          onStartTopic={(topicId) =>
+            setQuiz({ subjectId: browse.subjectId, topicId, quizType })
+          }
+          onStartSubject={() => setQuiz({ subjectId: browse.subjectId, quizType })}
+          // From topics, back goes up to units rather than all the way home.
+          onBack={() =>
+            browse.unitIndex === undefined
+              ? setBrowse(null)
+              : setBrowse({ subjectId: browse.subjectId, subjectName: browse.subjectName })
+          }
+        />
+      );
+    }
+
+    return profileOpen ? (
+      <ProfileScreen
+        user={user}
+        lang={lang}
+        setLang={changeLang}
+        dark={dark}
+        setDark={changeDark}
+        onBack={() => setProfileOpen(false)}
+        onLogout={logout}
+      />
+    ) : (
+      <ConnectedScreen
+        user={user}
+        lang={lang}
+        setLang={changeLang}
+        onOpenProfile={() => setProfileOpen(true)}
+        onBrowseSubject={(subjectId, subjectName) => setBrowse({ subjectId, subjectName })}
+      />
+    );
+  }
+
+  if (screen === 'adminLogin') {
+    return (
+      <AdminLoginScreen
+        lang={lang}
+        setLang={changeLang}
+        dark={dark}
+        setDark={changeDark}
+        // Setting the user is the whole redirect: the ADMIN branch above
+        // renders AdminApp on the next pass.
+        onSignedIn={setUser}
+        goLogin={() => setScreen('login')}
+      />
+    );
+  }
+
+  if (screen === 'forgot') {
+    return (
+      <ForgotPasswordScreen
+        lang={lang}
+        setLang={changeLang}
+        dark={dark}
+        setDark={changeDark}
+        goLogin={() => setScreen('login')}
+      />
+    );
+  }
+
+  return screen === 'login' ? (
+    <LoginScreen
+      lang={lang}
+      setLang={changeLang}
+      dark={dark}
+      setDark={changeDark}
+      onSignedIn={setUser}
+      goRegister={() => setScreen('register')}
+      goForgot={() => setScreen('forgot')}
+      goAdmin={() => setScreen('adminLogin')}
+    />
+  ) : (
+    <RegisterScreen
+      lang={lang}
+      setLang={changeLang}
+      dark={dark}
+      setDark={changeDark}
+      onSignedIn={setUser}
+      goLogin={() => setScreen('login')}
+    />
+  );
+}

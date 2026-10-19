@@ -1,0 +1,5 @@
+﻿id,name_en,name_ta,order_index,icon_path
+tamil,General Tamil / General English,பொதுத்தமிழ் / பொது ஆங்கிலம்,1,M4 5h16M4 12h10M4 19h7M17 12l4 7h-8Z
+gs,General Studies,பொது அறிவு,2,M12 3 3 7.5 12 12l9-4.5L12 3ZM3 7.5V16l9 4.5 9-4.5V7.5
+apt,Aptitude & Mental Ability,திறனறிவு மற்றும் மனத்திறன்,3,M5 4h14v16H5zM9 8h6M9 12h6M9 16h3
+agriculture,Agriculture,வேளாண்மை,4,M12 21V11M12 11c0 0-4-1-5-5 4 0 5 3 5 5ZM12 11c0-2 1-5 5-5-1 4-5 5-5 5ZM4 21h16

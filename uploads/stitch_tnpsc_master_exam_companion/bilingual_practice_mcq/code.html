@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TNPSC Master - Practice</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-background": "#1a1c1d",
+                      "secondary": "#7e5700",
+                      "on-error-container": "#93000a",
+                      "background": "#f9f9fb",
+                      "secondary-fixed-dim": "#ffba38",
+                      "on-tertiary-fixed": "#00201b",
+                      "on-primary-container": "#8690ee",
+                      "on-secondary": "#ffffff",
+                      "inverse-primary": "#bdc2ff",
+                      "on-surface-variant": "#454652",
+                      "primary": "#000666",
+                      "surface-container": "#eeeef0",
+                      "surface-bright": "#f9f9fb",
+                      "primary-fixed": "#e0e0ff",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#e2e2e4",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed": "#97f3e2",
+                      "outline-variant": "#c6c5d4",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e2e2e4",
+                      "on-primary-fixed": "#000767",
+                      "surface": "#f9f9fb",
+                      "tertiary-container": "#003730",
+                      "inverse-surface": "#2f3132",
+                      "on-secondary-fixed": "#281900",
+                      "outline": "#767683",
+                      "primary-fixed-dim": "#bdc2ff",
+                      "on-secondary-fixed-variant": "#604100",
+                      "on-surface": "#1a1c1d",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f3f3f5",
+                      "on-tertiary-container": "#49a797",
+                      "inverse-on-surface": "#f0f0f2",
+                      "on-secondary-container": "#6a4800",
+                      "secondary-fixed": "#ffdeac",
+                      "primary-container": "#1a237e",
+                      "on-primary-fixed-variant": "#343d96",
+                      "on-tertiary-fixed-variant": "#005047",
+                      "tertiary": "#00201b",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#d9dadc",
+                      "secondary-container": "#feb300",
+                      "tertiary-fixed-dim": "#7ad7c6",
+                      "surface-container-high": "#e8e8ea",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#4c56af"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "12px",
+                      "base": "4px",
+                      "sm": "16px",
+                      "md": "24px",
+                      "xl": "48px",
+                      "xs": "8px",
+                      "lg": "32px",
+                      "edge-margin": "20px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-md-mobile": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md-mobile": [
+                              "22px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9fb; /* bg-background */
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pb-24 md:pb-0 pt-16">
+<!-- TopAppBar -->
+<header class="bg-surface text-primary font-headline-sm text-headline-sm-mobile md:text-headline-sm docked full-width top-0 border-b border-outline-variant flat no shadows fixed top-0 w-full z-50 flex justify-between items-center px-edge-margin h-16">
+<div class="flex items-center gap-xs">
+<button aria-label="Menu" class="p-2 hover:bg-surface-container-low transition-colors rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant">menu</span>
+</button>
+<span class="font-headline-md-mobile text-headline-md-mobile text-primary font-bold">TNPSC Master</span>
+</div>
+<div>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-1 rounded-full text-sm font-medium active:scale-95 transition-transform border border-outline-variant">தமிழ் | EN</button>
+</div>
+</header>
+<!-- NavigationDrawer (Hidden on Mobile, Visible on md+) -->
+<aside class="hidden md:flex flex-col py-md h-full w-80 rounded-r-xl bg-surface text-primary font-body-md text-body-md shadow-md fixed left-0 top-16 bottom-0 z-40 border-r border-outline-variant">
+<div class="px-md mb-md flex items-center gap-sm">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-lg">A</div>
+<div>
+<div class="font-headline-sm text-primary">Aspirant Name</div>
+<div class="text-on-surface-variant text-sm">Group 2 Aspirant • Tamil Nadu</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 py-3 px-4 text-on-surface-variant hover:bg-surface-container-high rounded-full mx-2 transition-all active:scale-98" href="#">
+<span class="material-symbols-outlined">group</span>
+                Exam Groups
+            </a>
+<a class="flex items-center gap-3 py-3 px-4 text-on-surface-variant hover:bg-surface-container-high rounded-full mx-2 transition-all active:scale-98" href="#">
+<span class="material-symbols-outlined">description</span>
+                Study Material
+            </a>
+<a class="flex items-center gap-3 py-3 px-4 text-on-surface-variant hover:bg-surface-container-high rounded-full mx-2 transition-all active:scale-98" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+                Saved Questions
+            </a>
+<a class="flex items-center gap-3 py-3 px-4 text-on-surface-variant hover:bg-surface-container-high rounded-full mx-2 transition-all active:scale-98" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col items-center w-full max-w-3xl mx-auto px-edge-margin md:ml-80 pt-md pb-xl">
+<!-- Practice Header Info -->
+<div class="w-full flex justify-between items-center mb-md">
+<div>
+<h1 class="font-headline-sm text-headline-sm text-primary">Indian Polity</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">இந்திய அரசியலமைப்பு</p>
+</div>
+<div class="bg-surface-container px-3 py-1.5 rounded-full border border-outline-variant flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Q 5/20</span>
+<div class="w-16 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+<!-- Question Card -->
+<div class="w-full bg-surface border border-outline-variant rounded-xl p-md mb-md shadow-[0_4px_12px_rgba(26,35,126,0.03)] relative overflow-hidden">
+<!-- Decorative Accent -->
+<div class="absolute top-0 left-0 w-1 h-full bg-primary opacity-20"></div>
+<div class="mb-sm">
+<p class="font-body-lg text-body-lg text-on-surface mb-2 font-medium">Who was the first President of India?</p>
+<p class="font-body-md text-body-md text-on-surface-variant">இந்தியாவின் முதல் குடியரசுத் தலைவர் யார்?</p>
+</div>
+<!-- Options List -->
+<div class="flex flex-col gap-xs mt-md">
+<!-- Option A - Unselected -->
+<button class="w-full text-left p-sm rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low transition-colors flex items-start gap-sm group">
+<div class="w-6 h-6 rounded-full border border-outline-variant flex-shrink-0 flex items-center justify-center mt-0.5 group-hover:border-primary transition-colors">
+<span class="font-label-md text-label-md text-outline-variant group-hover:text-primary">A</span>
+</div>
+<div>
+<span class="block font-body-md text-body-md text-on-surface">Dr. B.R. Ambedkar</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant mt-1">டாக்டர் பி.ஆர். அம்பேத்கர்</span>
+</div>
+</button>
+<!-- Option B - Selected Active State -->
+<button class="w-full text-left p-sm rounded-lg border-2 border-primary bg-[#eef0fc] transition-colors flex items-start gap-sm relative shadow-[0_4px_12px_rgba(0,6,102,0.08)]">
+<div class="w-6 h-6 rounded-full border border-primary bg-primary flex-shrink-0 flex items-center justify-center mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-white" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<span class="block font-body-md text-body-md text-primary font-medium">Dr. Rajendra Prasad</span>
+<span class="block font-body-sm text-body-sm text-primary mt-1 opacity-80">டாக்டர் ராஜேந்திர பிரசாத்</span>
+</div>
+</button>
+<!-- Option C - Unselected -->
+<button class="w-full text-left p-sm rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low transition-colors flex items-start gap-sm group">
+<div class="w-6 h-6 rounded-full border border-outline-variant flex-shrink-0 flex items-center justify-center mt-0.5 group-hover:border-primary transition-colors">
+<span class="font-label-md text-label-md text-outline-variant group-hover:text-primary">C</span>
+</div>
+<div>
+<span class="block font-body-md text-body-md text-on-surface">Dr. S. Radhakrishnan</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant mt-1">டாக்டர் எஸ். ராதாகிருஷ்ணன்</span>
+</div>
+</button>
+<!-- Option D - Unselected -->
+<button class="w-full text-left p-sm rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low transition-colors flex items-start gap-sm group">
+<div class="w-6 h-6 rounded-full border border-outline-variant flex-shrink-0 flex items-center justify-center mt-0.5 group-hover:border-primary transition-colors">
+<span class="font-label-md text-label-md text-outline-variant group-hover:text-primary">D</span>
+</div>
+<div>
+<span class="block font-body-md text-body-md text-on-surface">Jawaharlal Nehru</span>
+<span class="block font-body-sm text-body-sm text-on-surface-variant mt-1">ஜவஹர்லால் நேரு</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Explanation Area (Simulated visible state after answering) -->
+<div class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-md mb-xl">
+<div class="flex items-center gap-2 mb-2 text-primary">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+<h3 class="font-headline-sm text-body-lg font-bold">Explanation / விளக்கம்</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mb-2">Dr. Rajendra Prasad was the first President of India, serving from 1950 to 1962. He was an Indian political leader, and lawyer by training.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">டாக்டர் ராஜேந்திர பிரசாத் இந்தியாவின் முதல் குடியரசுத் தலைவராக 1950 முதல் 1962 வரை பணியாற்றினார். அவர் ஒரு இந்திய அரசியல் தலைவர் மற்றும் வழக்கறிஞர் ஆவார்.</p>
+</div>
+<!-- Action Area -->
+<div class="w-full flex gap-sm mt-auto md:mt-0">
+<button class="flex-1 py-3 px-4 bg-surface border border-outline text-primary font-label-md text-label-md rounded-full hover:bg-surface-container-low transition-colors text-center active:scale-95">
+                Skip / தவிர்
+            </button>
+<button class="flex-[2] py-3 px-4 bg-primary text-on-primary font-label-md text-label-md rounded-full hover:bg-primary-fixed-variant hover:text-white transition-colors text-center active:scale-95 shadow-sm">
+                Next Question / அடுத்த கேள்வி
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container-lowest text-primary font-label-md text-label-md docked full-width bottom-0 border-t border-outline-variant shadow-sm fixed bottom-0 w-full z-50 flex justify-around items-center h-20 px-base">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:rounded-xl p-2 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span>Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:rounded-xl p-2 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">menu_book</span>
+<span>Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-surface-container-low rounded-xl p-2 px-4 transition-all" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+<span>Practice</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container hover:rounded-xl p-2 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</body></html>

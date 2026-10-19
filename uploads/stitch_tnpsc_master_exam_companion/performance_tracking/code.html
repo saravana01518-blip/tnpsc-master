@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Progress | TNPSC Master</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-background": "#1a1c1d",
+                      "secondary": "#7e5700",
+                      "on-error-container": "#93000a",
+                      "background": "#f9f9fb",
+                      "secondary-fixed-dim": "#ffba38",
+                      "on-tertiary-fixed": "#00201b",
+                      "on-primary-container": "#8690ee",
+                      "on-secondary": "#ffffff",
+                      "inverse-primary": "#bdc2ff",
+                      "on-surface-variant": "#454652",
+                      "primary": "#000666",
+                      "surface-container": "#eeeef0",
+                      "surface-bright": "#f9f9fb",
+                      "primary-fixed": "#e0e0ff",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#e2e2e4",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed": "#97f3e2",
+                      "outline-variant": "#c6c5d4",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e2e2e4",
+                      "on-primary-fixed": "#000767",
+                      "surface": "#f9f9fb",
+                      "tertiary-container": "#003730",
+                      "inverse-surface": "#2f3132",
+                      "on-secondary-fixed": "#281900",
+                      "outline": "#767683",
+                      "primary-fixed-dim": "#bdc2ff",
+                      "on-secondary-fixed-variant": "#604100",
+                      "on-surface": "#1a1c1d",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f3f3f5",
+                      "on-tertiary-container": "#49a797",
+                      "inverse-on-surface": "#f0f0f2",
+                      "on-secondary-container": "#6a4800",
+                      "secondary-fixed": "#ffdeac",
+                      "primary-container": "#1a237e",
+                      "on-primary-fixed-variant": "#343d96",
+                      "on-tertiary-fixed-variant": "#005047",
+                      "tertiary": "#00201b",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#d9dadc",
+                      "secondary-container": "#feb300",
+                      "tertiary-fixed-dim": "#7ad7c6",
+                      "surface-container-high": "#e8e8ea",
+                      "error-container": "#ffdad6",
+                      "surface-tint": "#4c56af"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "12px",
+                      "base": "4px",
+                      "sm": "16px",
+                      "md": "24px",
+                      "xl": "48px",
+                      "xs": "8px",
+                      "lg": "32px",
+                      "edge-margin": "20px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen font-sans pb-24 md:pb-0 md:pt-16">
+<!-- TopAppBar (Web & Mobile Hybrid) -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline fixed top-0 w-full z-50 flex justify-between items-center px-edge-margin h-16 shadow-none">
+<div class="flex items-center gap-xs">
+<button aria-label="Menu" class="md:hidden p-2 -ml-2 text-primary dark:text-primary-fixed active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-md-mobile text-headline-md-mobile text-primary dark:text-primary-fixed font-bold tracking-tight">TNPSC Master</h1>
+</div>
+<!-- Desktop Nav Items -->
+<nav class="hidden md:flex items-center gap-md">
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-md font-body-md text-body-md flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span> Home
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-md font-body-md text-body-md flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span> Learn
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-3 py-2 rounded-md font-body-md text-body-md flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span> Practice
+            </a>
+<a aria-current="page" class="text-secondary dark:text-secondary-fixed-dim font-bold px-3 py-2 rounded-md font-body-md text-body-md flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span> Profile
+            </a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="text-primary dark:text-primary-fixed font-label-md text-label-md bg-surface-container-low px-3 py-1.5 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors">
+                தமிழ் | EN
+            </button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="max-w-7xl mx-auto px-edge-margin py-md mt-16 md:mt-0 space-y-md">
+<header class="flex justify-between items-end mb-md">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-background">My Progress</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">எனது முன்னேற்றம்</p>
+</div>
+</header>
+<!-- Top Section: Accuracy & Core Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Overall Accuracy Card -->
+<div class="md:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/5 rounded-xl pointer-events-none"></div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface w-full text-left mb-sm">Overall Accuracy</h3>
+<div class="relative flex items-center justify-center my-sm">
+<!-- SVG Radial Progress -->
+<svg class="w-32 h-32" viewbox="0 0 100 100">
+<circle class="text-surface-variant stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-width="8"></circle>
+<circle class="text-secondary stroke-current progress-ring__circle" cx="50" cy="50" fill="transparent" r="40" stroke-dasharray="251.2" stroke-dashoffset="55.264" stroke-linecap="round" stroke-width="8"></circle> <!-- 78% -->
+</svg>
+<div class="absolute flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-primary">78%</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 text-center">Based on last 30 days of practice</p>
+</div>
+<!-- Stats Grid -->
+<div class="md:col-span-2 grid grid-cols-2 gap-xs md:gap-md">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-sm md:p-md flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-full bg-primary-fixed/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+</div>
+</div>
+<div class="mt-sm">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Total Questions</p>
+<p class="font-headline-md-mobile md:font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface mt-1">1,245</p>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-sm md:p-md flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed/50 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<div class="mt-sm">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Correct Answers</p>
+<p class="font-headline-md-mobile md:font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface mt-1">971</p>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-sm md:p-md flex flex-col justify-between col-span-2 md:col-span-1">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed/40 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+</div>
+<div class="mt-sm">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Time Spent Today</p>
+<div class="flex items-baseline gap-1 mt-1">
+<p class="font-headline-md-mobile md:font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface">1h 45m</p>
+<span class="text-tertiary-container font-label-md text-label-md bg-tertiary-fixed/30 px-2 py-0.5 rounded flex items-center"><span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span> +12%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Middle Section: Subject Performance & Weak Areas -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-md">
+<!-- Subject Performance -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm">Subject Performance</h3>
+<div class="space-y-4 mt-sm">
+<!-- Subject 1 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-body-sm text-on-surface font-medium flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" data-icon="account_balance">account_balance</span> Polity</span>
+<span class="font-label-md text-label-md text-secondary">85%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- Subject 2 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-body-sm text-on-surface font-medium flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" data-icon="public">public</span> Geography</span>
+<span class="font-label-md text-label-md text-secondary">72%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 72%"></div>
+</div>
+</div>
+<!-- Subject 3 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-sm text-body-sm text-on-surface font-medium flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" data-icon="history_edu">history_edu</span> History</span>
+<span class="font-label-md text-label-md text-secondary">68%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full opacity-80" style="width: 68%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Weak Areas Focus -->
+<div class="bg-error-container/20 border border-error/20 rounded-xl p-md relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-error/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+<div class="flex items-center gap-2 mb-sm">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Weak Areas Focus</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Topics needing attention based on recent mock tests.</p>
+<div class="space-y-xs">
+<div class="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant flex justify-between items-center hover:bg-surface-container-low cursor-pointer transition-colors">
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">Economy / பொருளாதாரம்</p>
+<p class="font-label-md text-label-md text-error mt-0.5">45% Accuracy</p>
+</div>
+<button class="text-primary font-label-md text-label-md px-3 py-1.5 border border-primary rounded-full hover:bg-primary/5">Revise</button>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant flex justify-between items-center hover:bg-surface-container-low cursor-pointer transition-colors">
+<div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">General Science / அறிவியல்</p>
+<p class="font-label-md text-label-md text-error mt-0.5">52% Accuracy</p>
+</div>
+<button class="text-primary font-label-md text-label-md px-3 py-1.5 border border-primary rounded-full hover:bg-primary/5">Revise</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Badges / Milestones -->
+<section class="mb-xl">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm">Recent Badges</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-sm">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-sm flex flex-col items-center text-center hover:shadow-[0px_4px_12px_rgba(26,35,126,0.08)] transition-shadow">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[32px] text-on-secondary-container" data-icon="local_fire_department" data-weight="fill">local_fire_department</span>
+</div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">7 Day Streak</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Consistent Learner</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-sm flex flex-col items-center text-center hover:shadow-[0px_4px_12px_rgba(26,35,126,0.08)] transition-shadow">
+<div class="w-16 h-16 rounded-full bg-primary-fixed flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[32px] text-on-primary-fixed" data-icon="workspace_premium" data-weight="fill">workspace_premium</span>
+</div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">Polity Master</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">90%+ in 5 tests</p>
+</div>
+<div class="bg-surface-container border border-outline-variant border-dashed rounded-xl p-sm flex flex-col items-center text-center opacity-70">
+<div class="w-16 h-16 rounded-full bg-surface-variant flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[32px] text-outline" data-icon="lock">lock</span>
+</div>
+<p class="font-body-sm text-body-sm font-medium text-on-surface">Mock Pro</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Complete 10 Mocks</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-20 bg-surface-container-lowest dark:bg-on-background px-base border-t border-outline-variant dark:border-outline shadow-sm">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-container-highest active:opacity-80 transition-opacity w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-container-highest active:opacity-80 transition-opacity w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-md text-label-md mt-1">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-container-highest active:opacity-80 transition-opacity w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-label-md text-label-md mt-1">Practice</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold hover:bg-surface-container dark:hover:bg-surface-container-highest active:opacity-80 transition-opacity w-full h-full" href="#">
+<div class="px-4 py-1 rounded-full bg-primary-container/10 mb-1">
+<span class="material-symbols-outlined" data-icon="person" data-weight="fill">person</span>
+</div>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+</body></html>

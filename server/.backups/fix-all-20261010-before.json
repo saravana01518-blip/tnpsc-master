@@ -1,0 +1,692 @@
+[
+ {
+  "_id": 260,
+  "topicId": 12,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "Which plant was recently genetically engineered to help combat climate change by absorbing more CO2?",
+  "textTa": "பின்வருவனவற்றுள் எந்தத் தாவரம், அதிக CO2 உறிஞ்சும் திறனுடன், காலநிலை மாற்றத்தோடு போராடும் வகையில் மரபணு மாற்றம் செய்யப்பட்டது?",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": null,
+  "memoryTipEn": null,
+  "memoryTipTa": null,
+  "pyqYear": 2025,
+  "isActive": true,
+  "options": [
+   {
+    "id": 1037,
+    "textEn": "Rice",
+    "textTa": "அரிசி",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 1038,
+    "textEn": "Soya bean",
+    "textTa": "சோயா பீன்",
+    "isCorrect": false,
+    "orderIndex": 1
+   },
+   {
+    "id": 1039,
+    "textEn": "Pine Tree",
+    "textTa": "பைன் மரம்",
+    "isCorrect": true,
+    "orderIndex": 2
+   },
+   {
+    "id": 1040,
+    "textEn": "Corn",
+    "textTa": "சோளம்",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-09-13T13:44:56.707Z",
+  "updatedAt": "2026-09-13T13:44:56.707Z"
+ },
+ {
+  "_id": 279,
+  "topicId": 14,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "The work of laying Optical Fibre Cables (OFC) was initiated at ________ village of Kanyakumari District.",
+  "textTa": "கன்னியாகுமரி மாவட்டம் ________ கிராமத்தில் ஆப்டிகல் ஃபைபர் கேபிள் பதிக்கும் பணி தொடங்கப்பட்டது.",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": null,
+  "memoryTipEn": null,
+  "memoryTipTa": null,
+  "pyqYear": 2025,
+  "isActive": true,
+  "options": [
+   {
+    "id": 1113,
+    "textEn": "Chinnamuttom",
+    "textTa": "சின்னமுட்டம்",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 1114,
+    "textEn": "Kodimunai",
+    "textTa": "கொடிமுனை",
+    "isCorrect": false,
+    "orderIndex": 1
+   },
+   {
+    "id": 1115,
+    "textEn": "Neyyoor",
+    "textTa": "நெய்யூர்",
+    "isCorrect": false,
+    "orderIndex": 2
+   },
+   {
+    "id": 1116,
+    "textEn": "Muthalakurichi",
+    "textTa": "முத்தலக்குறிச்சி",
+    "isCorrect": true,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-09-13T13:44:56.988Z",
+  "updatedAt": "2026-09-13T13:44:56.988Z"
+ },
+ {
+  "_id": 286,
+  "topicId": 8,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "Who among the following was the collector of Tanjore when Satyagrahis marched towards Tanjore, against salt law?",
+  "textTa": "சத்தியாகிரகிகள் உப்புச் சட்டத்திற்கு எதிராக தஞ்சை நோக்கி சென்றபோது பின்வருபவரில் யார் தஞ்சை மாவட்ட ஆட்சியராக இருந்தார்?",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": null,
+  "memoryTipEn": null,
+  "memoryTipTa": null,
+  "pyqYear": 2025,
+  "isActive": true,
+  "options": [
+   {
+    "id": 1141,
+    "textEn": "K. Santanam",
+    "textTa": "க. சந்தானம்",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 1142,
+    "textEn": "A.J. Rajan",
+    "textTa": "ஏ.ஜே. ராஜன்",
+    "isCorrect": true,
+    "orderIndex": 1
+   },
+   {
+    "id": 1143,
+    "textEn": "G. Ramachandran",
+    "textTa": "ஜி. ராமசந்திரன்",
+    "isCorrect": false,
+    "orderIndex": 2
+   },
+   {
+    "id": 1144,
+    "textEn": "Selvi Durgabai",
+    "textTa": "செல்வி துர்காபாய்",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-09-13T13:44:57.092Z",
+  "updatedAt": "2026-09-13T13:44:57.092Z"
+ },
+ {
+  "_id": 299,
+  "topicId": 9,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "Which of the following is correctly paired? (1) C. Rajagopalachari – Legislative Assembly (2) B.P. Mandal – Legislative Council (3) Morarji Desai – Legislative Council (4) C.N. Annadurai – Legislative Council",
+  "textTa": "பின்வருவனவற்றில் எது சரியாக இணைக்கப்பட்டுள்ளது? (1) ச. ராஜகோபாலாச்சாரி – சட்டமன்ற கீழவை (2) பா.பி. மண்டல் – சட்டமன்ற மேலவை (3) மொரார்ஜி தேசாய் – சட்டமன்ற மேலவை (4) சி.என். அண்ணாதுரை – சட்டமன்ற மேலவை",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": null,
+  "memoryTipEn": null,
+  "memoryTipTa": null,
+  "pyqYear": 2025,
+  "isActive": true,
+  "options": [
+   {
+    "id": 1193,
+    "textEn": "(1) and (3) are correct",
+    "textTa": "(1) மற்றும் (3) சரியானவை",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 1194,
+    "textEn": "(1) and (2) are correct",
+    "textTa": "(1) மற்றும் (2) சரியானவை",
+    "isCorrect": false,
+    "orderIndex": 1
+   },
+   {
+    "id": 1195,
+    "textEn": "(2) and (3) are correct",
+    "textTa": "(2) மற்றும் (3) சரியானவை",
+    "isCorrect": true,
+    "orderIndex": 2
+   },
+   {
+    "id": 1196,
+    "textEn": "(1) and (4) are correct",
+    "textTa": "(1) மற்றும் (4) சரியானவை",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-09-13T13:44:57.308Z",
+  "updatedAt": "2026-09-13T13:44:57.308Z"
+ },
+ {
+  "_id": 347,
+  "topicId": 2,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "\"எதிர்த்த பகையை இளைதாய போழ்தே கதித்துக் களை\" – என்பதில் இடம்பெறும் பொருள்",
+  "textTa": "\"எதிர்த்த பகையை இளைதாய போழ்தே கதித்துக் களை\" – என்பதில் இடம்பெறும் பொருள்",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": null,
+  "memoryTipEn": null,
+  "memoryTipTa": null,
+  "pyqYear": 2025,
+  "isActive": true,
+  "options": [
+   {
+    "id": 1385,
+    "textEn": "ஊர் கூடி தேரிழுத்தல்",
+    "textTa": "ஊர் கூடி தேரிழுத்தல்",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 1386,
+    "textEn": "தனிமரம் காடாதல் இல்லை",
+    "textTa": "தனிமரம் காடாதல் இல்லை",
+    "isCorrect": true,
+    "orderIndex": 1
+   },
+   {
+    "id": 1387,
+    "textEn": "உறவாடி பகைகெடுத்த கதையாக",
+    "textTa": "உறவாடி பகைகெடுத்த கதையாக",
+    "isCorrect": false,
+    "orderIndex": 2
+   },
+   {
+    "id": 1388,
+    "textEn": "உவர் நிலம் உட்கொதிக்குமாறு",
+    "textTa": "உவர் நிலம் உட்கொதிக்குமாறு",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-09-13T13:44:57.967Z",
+  "updatedAt": "2026-09-13T13:44:57.967Z"
+ },
+ {
+  "_id": 366,
+  "topicId": 6,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "ஒலி வேறுபாடறிந்து சரியான விடையைத் தெரிவு செய்க: (a) வெலி (b) வெல்லி (c) வெள்ளி (d) வெளி — 1. அறிவின்மை  2. ஆகாயம்  3. பலி  4. சிற்றேலம்",
+  "textTa": "ஒலி வேறுபாடறிந்து சரியான விடையைத் தெரிவு செய்க: (a) வெலி (b) வெல்லி (c) வெள்ளி (d) வெளி — 1. அறிவின்மை  2. ஆகாயம்  3. பலி  4. சிற்றேலம்",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": null,
+  "memoryTipEn": null,
+  "memoryTipTa": null,
+  "pyqYear": 2025,
+  "isActive": true,
+  "options": [
+   {
+    "id": 1461,
+    "textEn": "(a)4 (b)3 (c)2 (d)1",
+    "textTa": "(a)4 (b)3 (c)2 (d)1",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 1462,
+    "textEn": "(a)4 (b)1 (c)3 (d)2",
+    "textTa": "(a)4 (b)1 (c)3 (d)2",
+    "isCorrect": false,
+    "orderIndex": 1
+   },
+   {
+    "id": 1463,
+    "textEn": "(a)3 (b)4 (c)1 (d)2",
+    "textTa": "(a)3 (b)4 (c)1 (d)2",
+    "isCorrect": true,
+    "orderIndex": 2
+   },
+   {
+    "id": 1464,
+    "textEn": "(a)3 (b)1 (c)2 (d)4",
+    "textTa": "(a)3 (b)1 (c)2 (d)4",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-09-13T13:44:58.227Z",
+  "updatedAt": "2026-09-13T13:44:58.227Z"
+ },
+ {
+  "_id": 370,
+  "topicId": 6,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "பொருந்தாத இணையைக் கண்டறிக:",
+  "textTa": "பொருந்தாத இணையைக் கண்டறிக:",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": null,
+  "memoryTipEn": null,
+  "memoryTipTa": null,
+  "pyqYear": 2025,
+  "isActive": true,
+  "options": [
+   {
+    "id": 1477,
+    "textEn": "ஆளை – அறுகம்புல்",
+    "textTa": "ஆளை – அறுகம்புல்",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 1478,
+    "textEn": "இதல் – கௌதாரி",
+    "textTa": "இதல் – கௌதாரி",
+    "isCorrect": false,
+    "orderIndex": 1
+   },
+   {
+    "id": 1479,
+    "textEn": "உழை – ஆண்மான்",
+    "textTa": "உழை – ஆண்மான்",
+    "isCorrect": false,
+    "orderIndex": 2
+   },
+   {
+    "id": 1480,
+    "textEn": "ஊழை – தீ நாற்றம்",
+    "textTa": "ஊழை – தீ நாற்றம்",
+    "isCorrect": true,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-09-13T13:44:58.291Z",
+  "updatedAt": "2026-09-13T13:44:58.291Z"
+ },
+ {
+  "_id": 371,
+  "topicId": 6,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "பிழையான இணையைக் கண்டறிக.",
+  "textTa": "பிழையான இணையைக் கண்டறிக.",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": null,
+  "memoryTipEn": null,
+  "memoryTipTa": null,
+  "pyqYear": 2025,
+  "isActive": true,
+  "options": [
+   {
+    "id": 1481,
+    "textEn": "அளகம் – பன்றிமுள்",
+    "textTa": "அளகம் – பன்றிமுள்",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 1482,
+    "textEn": "அலகம் – யானைத்திப்பிலி",
+    "textTa": "அலகம் – யானைத்திப்பிலி",
+    "isCorrect": false,
+    "orderIndex": 1
+   },
+   {
+    "id": 1483,
+    "textEn": "அலவன் – ஆண் நண்டு",
+    "textTa": "அலவன் – ஆண் நண்டு",
+    "isCorrect": false,
+    "orderIndex": 2
+   },
+   {
+    "id": 1484,
+    "textEn": "அலத்தி – நெய்தல் நிலப்பெண்",
+    "textTa": "அலத்தி – நெய்தல் நிலப்பெண்",
+    "isCorrect": true,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-09-13T13:44:58.303Z",
+  "updatedAt": "2026-09-13T13:44:58.303Z"
+ },
+ {
+  "_id": 605,
+  "topicId": 7,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "When did Subash Chandra Bose formed All India Forward Block?",
+  "textTa": "எப்போது அகில இந்திய பார்வர்டு பிளாக்கை சுபாஸ் சந்திர போஷ் தோற்றுவித்தார்?",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": "Class 12 History – Freedom Struggle",
+  "memoryTipEn": "Forward Bloc = 1939.",
+  "memoryTipTa": "பார்வர்டு பிளாக் = 1939.",
+  "pyqYear": 2024,
+  "isActive": true,
+  "options": [
+   {
+    "id": 2412,
+    "textEn": "May 1939",
+    "textTa": "மே 1939",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 2413,
+    "textEn": "June 1939",
+    "textTa": "ஜூன் 1939",
+    "isCorrect": true,
+    "orderIndex": 1
+   },
+   {
+    "id": 2414,
+    "textEn": "September 1939",
+    "textTa": "செப்டம்பர் 1939",
+    "isCorrect": false,
+    "orderIndex": 2
+   },
+   {
+    "id": 2415,
+    "textEn": "December 1939",
+    "textTa": "டிசம்பர் 1939",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-10-10T05:00:01.035Z",
+  "updatedAt": "2026-10-10T05:00:01.035Z"
+ },
+ {
+  "_id": 634,
+  "topicId": 7,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "Match the following movement : (a) Reform movement (b) Revolutionary movement (c) Revivalist movement (d) Resistance movement 1. Socialist movement 2. The Civil right movement 3. Anti reservation movement 4. Brahma Samaj",
+  "textTa": "பின்வரும் இயக்கத்துடன் பொருத்தவும் : (a) சீர்திருத்த இயக்கம் (b) புரட்சிகர இயக்கம் (c) மறுமலர்ச்சி இயக்கம் (d) எதிர்ப்பு இயக்கம் 1. சோசலிச இயக்கம் 2. சிவில் உரிமைகள் இயக்கம் 3. இட ஒதுக்கீடு எதிர்ப்பு இயக்கம் 4. பிரம்ம சமாஜ்",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": "Class 12 History",
+  "memoryTipEn": "Match movement types carefully.",
+  "memoryTipTa": "இயக்க வகைகளை கவனமாகப் பொருத்துக.",
+  "pyqYear": 2024,
+  "isActive": true,
+  "options": [
+   {
+    "id": 2528,
+    "textEn": "a-3 b-2 c-1 d-4",
+    "textTa": "a-3 b-2 c-1 d-4",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 2529,
+    "textEn": "a-2 b-1 c-4 d-3",
+    "textTa": "a-2 b-1 c-4 d-3",
+    "isCorrect": true,
+    "orderIndex": 1
+   },
+   {
+    "id": 2530,
+    "textEn": "a-4 b-3 c-2 d-1",
+    "textTa": "a-4 b-3 c-2 d-1",
+    "isCorrect": false,
+    "orderIndex": 2
+   },
+   {
+    "id": 2531,
+    "textEn": "a-1 b-2 c-3 d-4",
+    "textTa": "a-1 b-2 c-3 d-4",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-10-10T05:00:01.371Z",
+  "updatedAt": "2026-10-10T05:00:01.371Z"
+ },
+ {
+  "_id": 638,
+  "topicId": 3,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "According to Valluvar to whom live or die in the world and that is not a matter?",
+  "textTa": "“வாழ்ந்தால் என்ன? இறந்தால் என்ன?” என்று வள்ளுவர் யாரைக் கூறுகிறார்?",
+  "explanationEn": "Kural 420: those who only enjoy taste through the mouth and never by the ear (learning) make no difference to the world whether they live or die.",
+  "explanationTa": "குறள் 420: செவிச்சுவை உணராது வாய்ச்சுவை மட்டும் உணர்வோர் வாழ்ந்தாலும் இறந்தாலும் என்ன?",
+  "samacheerRef": "Class 10 Tamil – Thirukkural",
+  "memoryTipEn": "Read the kural meaning carefully.",
+  "memoryTipTa": "குறளின் பொருளை கவனமாகப் படிக்கவும்.",
+  "pyqYear": 2024,
+  "isActive": true,
+  "options": [
+   {
+    "id": 2544,
+    "textEn": "Taste not by the ear",
+    "textTa": "செவியுணராதவர்",
+    "isCorrect": true,
+    "orderIndex": 0
+   },
+   {
+    "id": 2545,
+    "textEn": "Taste by the mouth",
+    "textTa": "வாயுணர்பவர்",
+    "isCorrect": false,
+    "orderIndex": 1
+   },
+   {
+    "id": 2546,
+    "textEn": "Taste by the body",
+    "textTa": "மெய்யுணர்பவர்",
+    "isCorrect": false,
+    "orderIndex": 2
+   },
+   {
+    "id": 2547,
+    "textEn": "Farmer",
+    "textTa": "உழவர்",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-10-10T05:00:01.411Z",
+  "updatedAt": "2026-10-10T05:13:24.461Z"
+ },
+ {
+  "_id": 654,
+  "topicId": 7,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "The Aligarh Movement was based on which of the following?",
+  "textTa": "அலிகார் இயக்கம் பின்வருவனவற்றில் எதை அடிப்படையாகக் கொண்டது ?",
+  "explanationEn": "The key marks 'None of the above'. The Aligarh Movement (Sir Syed Ahmad Khan) is generally linked to modern education and social reform among Muslims; verify the keyed option against the official key.",
+  "explanationTa": "விடை 'மேற்கண்ட எதுவுமில்லை'. அலிகார் இயக்கம் (சர் சையது அகமது கான்) முஸ்லிம்களின் நவீனக் கல்வி, சமூக சீர்திருத்தத்துடன் தொடர்புடையது; அதிகாரப்பூர்வ விடையுடன் சரிபார்க்கவும்.",
+  "samacheerRef": "Class 10 Social Science – History – Reform Movements",
+  "memoryTipEn": "Aligarh = Syed Ahmad Khan.",
+  "memoryTipTa": "அலிகார் = சையது அகமது கான்.",
+  "pyqYear": 2024,
+  "isActive": true,
+  "options": [
+   {
+    "id": 2608,
+    "textEn": "Hindu – Muslim Amity",
+    "textTa": "இந்து – முஸ்லீம் நட்பு",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 2609,
+    "textEn": "Socio – religious reform in the muslim community",
+    "textTa": "முஸ்லீம் சமூகத்தில் சமூக – மத சீர்த்திருத்தம்",
+    "isCorrect": false,
+    "orderIndex": 1
+   },
+   {
+    "id": 2610,
+    "textEn": "Anglo – muslim alliance as the only means of muslim security and solidarity",
+    "textTa": "முஸ்லீம்களின் பாதுகாப்பு மற்றும் ஒற்றுமைக்காக ஆங்கிலேயர் முஸ்லீம் கூட்டணி",
+    "isCorrect": false,
+    "orderIndex": 2
+   },
+   {
+    "id": 2611,
+    "textEn": "None of the above",
+    "textTa": "மேற்கண்ட எவையும் இல்லை",
+    "isCorrect": true,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-10-10T05:00:01.588Z",
+  "updatedAt": "2026-10-10T05:00:01.588Z"
+ },
+ {
+  "_id": 680,
+  "topicId": 186,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "Which are not in the list of “Naan Mudhalvan” Scheme? (a) Enabling students to identify their latest talents and guide them to bring out their talents (b) Creating awareness on Environmental Education (c) Giving guidance to them on higher education and overseas education. (d) Extending help in getting jobs in India / foreign countries (e) Developing conversational skills in North Indian Languages",
+  "textTa": "கீழ்வருவனவற்றுள் எவையெல்லாம் “நான் முதல்வன்” கீழ் இல்லை? (a) மாணவர்களிடம் ஒளிந்திருக்கும் திறமைகளை வெளிக்கொணர்தல் (b) சுற்றுச்சூழல் கல்வி குறித்த விழிப்புணர்வு (c) உயர்கல்வி மற்றும் இந்தியாவிலும் / வெளிநாடுகளுக்கும் சென்று படிக்க வழிகாட்டுதல் (d) உள்நாடு மற்றும் வெளிநாடுகளில் பணி கிடைக்கச் செய்தல் (e) வட இந்திய மொழிகளில் மேம்பட செய்தல்",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": null,
+  "memoryTipEn": "Naan Mudhalvan = skills for students.",
+  "memoryTipTa": "நான் முதல்வன் = திறன் மேம்பாடு.",
+  "pyqYear": 2024,
+  "isActive": true,
+  "options": [
+   {
+    "id": 2712,
+    "textEn": "(a) and (c) only",
+    "textTa": "(a) மற்றும் (c)",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 2713,
+    "textEn": "(a), (b), (c)",
+    "textTa": "(a), (b), (c)",
+    "isCorrect": false,
+    "orderIndex": 1
+   },
+   {
+    "id": 2714,
+    "textEn": "(b), (d), (e)",
+    "textTa": "(b), (d), (e)",
+    "isCorrect": true,
+    "orderIndex": 2
+   },
+   {
+    "id": 2715,
+    "textEn": "(b), (c), (d)",
+    "textTa": "(b), (c), (d)",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-10-10T05:00:01.859Z",
+  "updatedAt": "2026-10-10T05:00:01.859Z"
+ },
+ {
+  "_id": 730,
+  "topicId": 187,
+  "difficultyLevel": "HARD",
+  "textEn": "“Any act without Criminal Intention, done in a lawful manner and with proper care is not an offence”, it was held in the case.",
+  "textTa": "குற்ற மனம் இல்லாத, சட்டப்படியாக மற்றும் போதிய பாதுகாப்புடன் செய்யக்கூடிய எந்த ஒரு செயலும் குற்றமாகாது என கூறப்பட்டுள்ள வழக்கு",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": null,
+  "memoryTipEn": "Atmendra Kumar = no intent.",
+  "memoryTipTa": "அத்மேந்திர குமார் = எண்ணமில்லை.",
+  "pyqYear": 2024,
+  "isActive": true,
+  "options": [
+   {
+    "id": 2912,
+    "textEn": "B.K. Patil vs State of Rajasthan",
+    "textTa": "B.K. பட்டேல் எதிர் இராஜஸ்தான் மாநிலம்",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 2913,
+    "textEn": "S.M. Kumar vs. State of Tamil Nadu",
+    "textTa": "S.M. குமார் எதிர் தமிழ்நாடு மாநிலம்",
+    "isCorrect": false,
+    "orderIndex": 1
+   },
+   {
+    "id": 2914,
+    "textEn": "Atmendra Kumar vs. State of Karnataka",
+    "textTa": "ஆத்மேந்திர குமார் எதிர் கர்நாடகா மாநிலம்",
+    "isCorrect": true,
+    "orderIndex": 2
+   },
+   {
+    "id": 2915,
+    "textEn": "B.T. Thomas vs. State of Kerala",
+    "textTa": "B.T. தாமஸ் எதிர் கேரளா மாநிலம்",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-10-10T05:00:02.339Z",
+  "updatedAt": "2026-10-10T05:00:02.339Z"
+ },
+ {
+  "_id": 754,
+  "topicId": 188,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "The penalty under Section 4 for promoting or conducting any prize scheme under the Tamil Nadu price schemes (Prohibition) Act, 1979 is/are",
+  "textTa": "தமிழ்நாடு பரிசு திட்டம் (தடை) சட்டம் 1979 ன் பிரிவு 4ன் கீழ் பரிசு திட்டம் தொடங்கினால் அல்லது நடத்தினால் வழங்கப்படும் தண்டனை",
+  "explanationEn": null,
+  "explanationTa": null,
+  "samacheerRef": null,
+  "memoryTipEn": "Check the section penalty.",
+  "memoryTipTa": "பிரிவு தண்டனை சரிபார்.",
+  "pyqYear": 2024,
+  "isActive": true,
+  "options": [
+   {
+    "id": 3008,
+    "textEn": "Fine only",
+    "textTa": "அபராதம் மட்டும்",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 3009,
+    "textEn": "Imprisonment only",
+    "textTa": "சிறை தண்டனை மட்டும்",
+    "isCorrect": true,
+    "orderIndex": 1
+   },
+   {
+    "id": 3010,
+    "textEn": "Fine or imprisonment",
+    "textTa": "அபராதம் அல்லது சிறை தண்டனை",
+    "isCorrect": false,
+    "orderIndex": 2
+   },
+   {
+    "id": 3011,
+    "textEn": "Fine and Imprisonment",
+    "textTa": "அபராதம் மற்றும் சிறை தண்டனை",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-10-10T05:00:02.532Z",
+  "updatedAt": "2026-10-10T05:00:02.532Z"
+ }
+]

@@ -1,0 +1,316 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { Question, QuizType } from '../api';
+import { STRINGS, type Lang } from '../i18n';
+import {
+  Card,
+  ExplainPanel,
+  Kicker,
+  OptionRow,
+  ProgressBar,
+  Timer,
+  formatClock,
+  langFont,
+  type OptionState
+} from './components';
+import { LangToggle } from '../components/ui';
+
+/** questionId -> chosen optionId, or null once deliberately skipped. */
+export type AnswerMap = Record<number, number | null>;
+
+export interface QuizScreenProps {
+  /** The paper, in order. Empty is handled, not assumed away. */
+  questions: Question[];
+  lang: Lang;
+  /** Optional: when given, the paper carries its own language switch. */
+  setLang?: (l: Lang) => void;
+  quizType: QuizType;
+  /**
+   * Whether the answer key may be shown as the learner goes. False for a mock
+   * test, where the questions arrive without `ok` flags at all.
+   */
+  reveal: boolean;
+  /** Counts down when set; counts up when omitted. Only a mock test sets it. */
+  durationSecs?: number;
+  /** The learner can turn the clock off; the deadline still applies. */
+  showTimer?: boolean;
+  /** Fired on every pick so the attempt survives the app being killed. */
+  onAnswer?: (questionId: number, optionId: number | null) => void;
+  /** Fired once, with the elapsed seconds the server should record. */
+  onSubmit: (answers: AnswerMap, timeTakenSecs: number) => void;
+  onExit?: () => void;
+  submitting?: boolean;
+  /** True once an answer failed to reach the server, so the learner is told. */
+  answerFailed?: boolean;
+}
+
+export function QuizScreen({
+  questions,
+  lang,
+  setLang,
+  quizType,
+  reveal,
+  durationSecs,
+  showTimer = true,
+  onAnswer,
+  onSubmit,
+  onExit,
+  submitting = false,
+  answerFailed = false
+}: QuizScreenProps) {
+  const L = STRINGS[lang];
+  const font = langFont(lang);
+
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<AnswerMap>({});
+  const [elapsed, setElapsed] = useState(0);
+  const [confirmExit, setConfirmExit] = useState(false);
+
+  const total = questions.length;
+  const question = questions[index];
+
+  // One interval for the whole attempt. Storing the start time rather than
+  // counting ticks keeps the clock honest when the WebView throttles timers in
+  // the background, which Android does aggressively.
+  const startedAt = useRef(Date.now());
+  useEffect(() => {
+    const id = setInterval(() => {
+      setElapsed(Math.floor((Date.now() - startedAt.current) / 1000));
+    }, 500);
+    return () => clearInterval(id);
+  }, []);
+
+  const answeredCount = useMemo(
+    () => Object.values(answers).filter((v) => v !== null && v !== undefined).length,
+    [answers]
+  );
+
+  const submit = useCallback(() => {
+    if (submitting) return;
+    onSubmit(answers, Math.floor((Date.now() - startedAt.current) / 1000));
+  }, [answers, onSubmit, submitting]);
+
+  // A timed paper submits itself. The learner does not get to sit past the bell.
+  const outOfTime = typeof durationSecs === 'number' && elapsed >= durationSecs;
+  const submittedRef = useRef(false);
+  useEffect(() => {
+    if (outOfTime && !submittedRef.current) {
+      submittedRef.current = true;
+      submit();
+    }
+  }, [outOfTime, submit]);
+
+  if (total === 0) {
+    return (
+      <Shell lang={lang}>
+        <Card className="mt-6 text-center">
+          <p className={`text-[14px] text-muted-1 ${font}`}>{L.noQuestions}</p>
+          {onExit && (
+            <button
+              onClick={onExit}
+              className={`mt-4 min-h-12 w-full rounded-xl border-[1.5px] border-ink-navy text-[15px] font-semibold text-ink-navy ${font}`}
+            >
+              {L.backHome}
+            </button>
+          )}
+        </Card>
+      </Shell>
+    );
+  }
+
+  const selected = answers[question.id];
+  const hasAnswered = selected !== undefined && selected !== null;
+  // A practice question locks once answered — re-picking after seeing the key
+  // would make the score meaningless.
+  const showKey = reveal && hasAnswered;
+  const correctOption = question.opts.find((o) => o.ok);
+
+  const stateFor = (optionId: number): OptionState => {
+    if (!showKey) return selected === optionId ? 'selected' : 'idle';
+    if (correctOption?.id === optionId) return 'correct';
+    if (selected === optionId) return 'wrong';
+    return 'muted';
+  };
+
+  function pick(optionId: number) {
+    if (showKey) return;
+    setAnswers((prev) => ({ ...prev, [question.id]: optionId }));
+    onAnswer?.(question.id, optionId);
+  }
+
+  function skip() {
+    if (answers[question.id] === undefined) {
+      setAnswers((prev) => ({ ...prev, [question.id]: null }));
+      onAnswer?.(question.id, null);
+    }
+    goNext();
+  }
+
+  const goNext = () => setIndex((i) => Math.min(total - 1, i + 1));
+  const goPrev = () => setIndex((i) => Math.max(0, i - 1));
+  const isLast = index === total - 1;
+
+  // Falls back to the other language rather than rendering an empty string:
+  // a question with no Tamil is still worth reading in English.
+  const text = (en?: string | null, ta?: string | null) =>
+    (lang === 'ta' ? (ta ?? en) : (en ?? ta)) ?? '';
+
+  return (
+    <Shell lang={lang}>
+      <header className="flex items-center justify-between gap-3 pt-1">
+        <button
+          onClick={() => (onExit ? setConfirmExit(true) : undefined)}
+          aria-label={L.exitQuiz}
+          className="-ml-2 grid size-10 place-items-center text-ink-navy"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M19 12H5m7 7-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div className={`text-[12.5px] font-semibold tabular-nums text-muted-2 ${font}`}>
+          {L.questionOf} {index + 1} {L.of} {total}
+        </div>
+
+        {showTimer ? (
+          <Timer elapsedSecs={elapsed} durationSecs={durationSecs} label={L.timeLeft} lang={lang} />
+        ) : (
+          <span className="size-10" />
+        )}
+      </header>
+
+      {answerFailed && (
+        <div
+          role="alert"
+          className={`mt-3 rounded-xl px-3 py-2 text-[12.5px] ${font}`}
+          style={{ background: 'var(--tm-error-bg)', color: 'var(--tm-wrong, #D64545)' }}
+        >
+          {L.answerNotSaved}
+        </div>
+      )}
+
+      {/* Questions are bilingual, so the switch has to be reachable while one
+          is on screen -- not two screens back on the home page. Its own row:
+          the header is already back-button, counter and clock at 375px. */}
+      {setLang && (
+        <div className="mt-2 flex justify-end">
+          <LangToggle lang={lang} setLang={setLang} />
+        </div>
+      )}
+
+      <div className="mt-3">
+        <ProgressBar
+          current={index + 1}
+          total={total}
+          valueText={`${L.questionOf} ${index + 1} ${L.of} ${total}`}
+        />
+      </div>
+
+      <Card className="mt-4">
+        <Kicker>{lang === 'ta' ? question.topicTa : question.topicEn}</Kicker>
+        <h1 className={`mt-2 text-[16.5px] leading-snug font-semibold text-ink ${font}`}>
+          {text(question.en, question.ta)}
+        </h1>
+
+        <div className="mt-4 flex flex-col gap-2.5">
+          {question.opts.map((opt, i) => (
+            <OptionRow
+              key={opt.id}
+              letter={String.fromCharCode(65 + i)}
+              label={text(opt.en, opt.ta)}
+              state={stateFor(opt.id)}
+              disabled={showKey || submitting}
+              onSelect={() => pick(opt.id)}
+              lang={lang}
+            />
+          ))}
+        </div>
+
+        {showKey && correctOption && (
+          <ExplainPanel
+            lang={lang}
+            correctAnswer={text(correctOption.en, correctOption.ta)}
+            explanation={text(question.expEn, question.expTa)}
+            samacheerRef={question.ref}
+            memoryTip={text(question.tipEn, question.tipTa)}
+            labels={{
+              correctAnswer: L.correctAnswer,
+              explanation: L.explanation,
+              samacheer: L.samacheer,
+              memory: L.memory
+            }}
+          />
+        )}
+      </Card>
+
+      <nav className="mt-4 flex items-center gap-2.5">
+        <button
+          onClick={goPrev}
+          disabled={index === 0}
+          className={`min-h-12 flex-1 rounded-xl border-[1.5px] border-edge bg-card text-[15px] font-semibold text-ink-navy disabled:opacity-40 ${font}`}
+        >
+          {L.previous}
+        </button>
+
+        {isLast ? (
+          <button
+            onClick={submit}
+            disabled={submitting}
+            className={`min-h-12 flex-1 rounded-xl bg-orange text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(240,145,45,0.3)] disabled:opacity-60 ${font}`}
+          >
+            {submitting ? L.submitting : L.submitQuiz}
+          </button>
+        ) : (
+          <button
+            onClick={hasAnswered ? goNext : skip}
+            className={`min-h-12 flex-1 rounded-xl bg-orange text-[15px] font-bold text-white shadow-[0_6px_16px_rgba(240,145,45,0.3)] ${font}`}
+          >
+            {L.next}
+          </button>
+        )}
+      </nav>
+
+      {/* Mock papers hide the count of what's left; practice papers show it. */}
+      {quizType !== 'MOCK_TEST' && (
+        <p className={`mt-3 text-center text-[11.5px] text-muted-3 ${font}`}>
+          {answeredCount} / {total}
+        </p>
+      )}
+
+      {confirmExit && onExit && (
+        <div className="fixed inset-0 z-50 grid place-items-end bg-black/40 p-4 sm:place-items-center">
+          <div className="w-full max-w-md rounded-[20px] border border-edge bg-card p-5">
+            <p className={`text-[14.5px] leading-relaxed text-ink ${font}`}>{L.exitConfirm}</p>
+            <div className="mt-4 flex gap-2.5">
+              <button
+                onClick={() => setConfirmExit(false)}
+                className={`min-h-12 flex-1 rounded-xl bg-navy text-[15px] font-bold text-white ${font}`}
+              >
+                {L.stay}
+              </button>
+              <button
+                onClick={onExit}
+                className={`min-h-12 flex-1 rounded-xl border-[1.5px] border-edge bg-card text-[15px] font-semibold text-muted-1 ${font}`}
+              >
+                {L.leave}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {outOfTime && (
+        <p className={`mt-3 text-center text-[12.5px] font-semibold text-wrong ${font}`}>
+          {L.timeUp} · {formatClock(durationSecs ?? 0)}
+        </p>
+      )}
+    </Shell>
+  );
+}
+
+function Shell({ children, lang }: { children: React.ReactNode; lang: Lang }) {
+  return (
+    <div className={`mx-auto min-h-full w-full max-w-md px-5 pt-4 pb-8 ${langFont(lang)}`}>
+      {children}
+    </div>
+  );
+}

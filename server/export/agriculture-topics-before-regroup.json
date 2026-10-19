@@ -1,0 +1,1802 @@
+{
+  "takenAt": "2026-09-10T03:13:51.110Z",
+  "note": "agriculture topics and question->topic assignments before the regroup",
+  "topics": [
+    {
+      "_id": 23,
+      "subjectId": "agriculture",
+      "nameEn": "Agricultural Extension & ICT",
+      "nameTa": "வேளாண் விரிவாக்கம் மற்றும் தகவல் தொழில்நுட்பம்",
+      "orderIndex": 1
+    },
+    {
+      "_id": 24,
+      "subjectId": "agriculture",
+      "nameEn": "Climate Resilient Agriculture",
+      "nameTa": "தட்பவெப்ப மாற்றத் தாங்கு வேளாண்மை",
+      "orderIndex": 2
+    },
+    {
+      "_id": 25,
+      "subjectId": "agriculture",
+      "nameEn": "Rice Agronomy",
+      "nameTa": "நெல் பயிர் சாகுபடி",
+      "orderIndex": 3
+    },
+    {
+      "_id": 26,
+      "subjectId": "agriculture",
+      "nameEn": "Crop Nutrition — Cotton",
+      "nameTa": "பயிர் ஊட்டச்சத்து — பருத்தி",
+      "orderIndex": 4
+    },
+    {
+      "_id": 27,
+      "subjectId": "agriculture",
+      "nameEn": "Sugarcane Agronomy",
+      "nameTa": "கரும்பு சாகுபடி",
+      "orderIndex": 5
+    },
+    {
+      "_id": 28,
+      "subjectId": "agriculture",
+      "nameEn": "Cropping Systems",
+      "nameTa": "பயிர் அமைப்புகள்",
+      "orderIndex": 6
+    },
+    {
+      "_id": 29,
+      "subjectId": "agriculture",
+      "nameEn": "Dryland Agriculture",
+      "nameTa": "மானாவாரி வேளாண்மை",
+      "orderIndex": 7
+    },
+    {
+      "_id": 30,
+      "subjectId": "agriculture",
+      "nameEn": "Agricultural Meteorology",
+      "nameTa": "வேளாண் வானிலையியல்",
+      "orderIndex": 8
+    },
+    {
+      "_id": 31,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Physiology",
+      "nameTa": "தாவர உடலியல்",
+      "orderIndex": 9
+    },
+    {
+      "_id": 32,
+      "subjectId": "agriculture",
+      "nameEn": "Weed Management",
+      "nameTa": "களை மேலாண்மை",
+      "orderIndex": 10
+    },
+    {
+      "_id": 33,
+      "subjectId": "agriculture",
+      "nameEn": "Weed Management — Calculation",
+      "nameTa": "களை மேலாண்மை — கணக்கீடு",
+      "orderIndex": 11
+    },
+    {
+      "_id": 34,
+      "subjectId": "agriculture",
+      "nameEn": "Biological Weed Control",
+      "nameTa": "களையின் உயிரியல் கட்டுப்பாடு",
+      "orderIndex": 12
+    },
+    {
+      "_id": 35,
+      "subjectId": "agriculture",
+      "nameEn": "Weed Biology",
+      "nameTa": "களை உயிரியல்",
+      "orderIndex": 13
+    },
+    {
+      "_id": 36,
+      "subjectId": "agriculture",
+      "nameEn": "Weed Management — Herbicides",
+      "nameTa": "களை மேலாண்மை — களைக்கொல்லிகள்",
+      "orderIndex": 14
+    },
+    {
+      "_id": 37,
+      "subjectId": "agriculture",
+      "nameEn": "Irrigation — Micro Irrigation",
+      "nameTa": "நீர்ப்பாசனம் — நுண்ணீர்ப் பாசனம்",
+      "orderIndex": 15
+    },
+    {
+      "_id": 38,
+      "subjectId": "agriculture",
+      "nameEn": "Irrigation Engineering",
+      "nameTa": "நீர்ப்பாசன பொறியியல்",
+      "orderIndex": 16
+    },
+    {
+      "_id": 39,
+      "subjectId": "agriculture",
+      "nameEn": "Irrigation Water Management",
+      "nameTa": "பாசன நீர் மேலாண்மை",
+      "orderIndex": 17
+    },
+    {
+      "_id": 40,
+      "subjectId": "agriculture",
+      "nameEn": "Crop Water Requirement",
+      "nameTa": "பயிர் நீர்த் தேவை",
+      "orderIndex": 18
+    },
+    {
+      "_id": 41,
+      "subjectId": "agriculture",
+      "nameEn": "Soil Moisture — Calculation",
+      "nameTa": "மண் ஈரப்பதம் — கணக்கீடு",
+      "orderIndex": 19
+    },
+    {
+      "_id": 42,
+      "subjectId": "agriculture",
+      "nameEn": "Water Management",
+      "nameTa": "நீர் மேலாண்மை",
+      "orderIndex": 20
+    },
+    {
+      "_id": 43,
+      "subjectId": "agriculture",
+      "nameEn": "Irrigation Water Quality",
+      "nameTa": "பாசன நீரின் தரம்",
+      "orderIndex": 21
+    },
+    {
+      "_id": 44,
+      "subjectId": "agriculture",
+      "nameEn": "Evapotranspiration",
+      "nameTa": "நீராவிப்போக்கு",
+      "orderIndex": 22
+    },
+    {
+      "_id": 45,
+      "subjectId": "agriculture",
+      "nameEn": "Climate Change & Carbon",
+      "nameTa": "தட்பவெப்ப மாற்றமும் கரிமமும்",
+      "orderIndex": 23
+    },
+    {
+      "_id": 46,
+      "subjectId": "agriculture",
+      "nameEn": "Climate Change Economics",
+      "nameTa": "தட்பவெப்ப மாற்றப் பொருளாதாரம்",
+      "orderIndex": 24
+    },
+    {
+      "_id": 47,
+      "subjectId": "agriculture",
+      "nameEn": "Biofertilizers",
+      "nameTa": "உயிர் உரங்கள்",
+      "orderIndex": 25
+    },
+    {
+      "_id": 48,
+      "subjectId": "agriculture",
+      "nameEn": "Soil Chemistry",
+      "nameTa": "மண் வேதியியல்",
+      "orderIndex": 26
+    },
+    {
+      "_id": 49,
+      "subjectId": "agriculture",
+      "nameEn": "Soil Chemistry — Sulphur",
+      "nameTa": "மண் வேதியியல் — கந்தகம்",
+      "orderIndex": 27
+    },
+    {
+      "_id": 50,
+      "subjectId": "agriculture",
+      "nameEn": "Organic Farming",
+      "nameTa": "இயற்கை வேளாண்மை",
+      "orderIndex": 28
+    },
+    {
+      "_id": 51,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Nutrition",
+      "nameTa": "தாவர ஊட்டச்சத்து",
+      "orderIndex": 29
+    },
+    {
+      "_id": 52,
+      "subjectId": "agriculture",
+      "nameEn": "Soil Physics",
+      "nameTa": "மண் இயற்பியல்",
+      "orderIndex": 30
+    },
+    {
+      "_id": 53,
+      "subjectId": "agriculture",
+      "nameEn": "Problem Soils",
+      "nameTa": "சிக்கல் மண்கள்",
+      "orderIndex": 31
+    },
+    {
+      "_id": 54,
+      "subjectId": "agriculture",
+      "nameEn": "Soil Taxonomy",
+      "nameTa": "மண் வகைப்பாட்டியல்",
+      "orderIndex": 32
+    },
+    {
+      "_id": 55,
+      "subjectId": "agriculture",
+      "nameEn": "Soil Fertility — Rice",
+      "nameTa": "மண் வளம் — நெல்",
+      "orderIndex": 33
+    },
+    {
+      "_id": 56,
+      "subjectId": "agriculture",
+      "nameEn": "Soils of Tamil Nadu",
+      "nameTa": "தமிழ்நாட்டு மண் வகைகள்",
+      "orderIndex": 34
+    },
+    {
+      "_id": 57,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Analysis",
+      "nameTa": "தாவரப் பகுப்பாய்வு",
+      "orderIndex": 35
+    },
+    {
+      "_id": 58,
+      "subjectId": "agriculture",
+      "nameEn": "Micronutrients",
+      "nameTa": "நுண்ணூட்டச் சத்துகள்",
+      "orderIndex": 36
+    },
+    {
+      "_id": 59,
+      "subjectId": "agriculture",
+      "nameEn": "Soil Microbiology",
+      "nameTa": "மண் நுண்ணுயிரியல்",
+      "orderIndex": 37
+    },
+    {
+      "_id": 60,
+      "subjectId": "agriculture",
+      "nameEn": "Integrated Nutrient Management",
+      "nameTa": "ஒருங்கிணைந்த ஊட்டச்சத்து மேலாண்மை",
+      "orderIndex": 38
+    },
+    {
+      "_id": 61,
+      "subjectId": "agriculture",
+      "nameEn": "Insecticides",
+      "nameTa": "பூச்சிக்கொல்லிகள்",
+      "orderIndex": 39
+    },
+    {
+      "_id": 62,
+      "subjectId": "agriculture",
+      "nameEn": "Agricultural Institutions",
+      "nameTa": "வேளாண் நிறுவனங்கள்",
+      "orderIndex": 40
+    },
+    {
+      "_id": 63,
+      "subjectId": "agriculture",
+      "nameEn": "Pesticide Regulation",
+      "nameTa": "பூச்சிக்கொல்லி ஒழுங்குமுறை",
+      "orderIndex": 41
+    },
+    {
+      "_id": 64,
+      "subjectId": "agriculture",
+      "nameEn": "Botanical Pesticides",
+      "nameTa": "தாவரப் பூச்சிக்கொல்லிகள்",
+      "orderIndex": 42
+    },
+    {
+      "_id": 65,
+      "subjectId": "agriculture",
+      "nameEn": "Storage Entomology",
+      "nameTa": "சேமிப்புப் பூச்சியியல்",
+      "orderIndex": 43
+    },
+    {
+      "_id": 66,
+      "subjectId": "agriculture",
+      "nameEn": "Biological Control",
+      "nameTa": "உயிரியல் கட்டுப்பாடு",
+      "orderIndex": 44
+    },
+    {
+      "_id": 67,
+      "subjectId": "agriculture",
+      "nameEn": "Pest Management",
+      "nameTa": "பூச்சி மேலாண்மை",
+      "orderIndex": 45
+    },
+    {
+      "_id": 68,
+      "subjectId": "agriculture",
+      "nameEn": "Host Plant Resistance",
+      "nameTa": "புரவலன் தாவர எதிர்ப்புத் திறன்",
+      "orderIndex": 46
+    },
+    {
+      "_id": 69,
+      "subjectId": "agriculture",
+      "nameEn": "Fumigants",
+      "nameTa": "புகையூட்டிகள்",
+      "orderIndex": 47
+    },
+    {
+      "_id": 70,
+      "subjectId": "agriculture",
+      "nameEn": "Insecticide Resistance",
+      "nameTa": "பூச்சிக்கொல்லி எதிர்ப்புத் திறன்",
+      "orderIndex": 48
+    },
+    {
+      "_id": 71,
+      "subjectId": "agriculture",
+      "nameEn": "Pollination Biology",
+      "nameTa": "மகரந்தச் சேர்க்கை உயிரியல்",
+      "orderIndex": 49
+    },
+    {
+      "_id": 72,
+      "subjectId": "agriculture",
+      "nameEn": "Resistant Varieties",
+      "nameTa": "எதிர்ப்புத் திறன் ரகங்கள்",
+      "orderIndex": 50
+    },
+    {
+      "_id": 73,
+      "subjectId": "agriculture",
+      "nameEn": "Ecology",
+      "nameTa": "சூழலியல்",
+      "orderIndex": 51
+    },
+    {
+      "_id": 74,
+      "subjectId": "agriculture",
+      "nameEn": "Nematology",
+      "nameTa": "நூற்புழுவியல்",
+      "orderIndex": 52
+    },
+    {
+      "_id": 75,
+      "subjectId": "agriculture",
+      "nameEn": "Pests of Fruit Crops",
+      "nameTa": "பழப்பயிர் பூச்சிகள்",
+      "orderIndex": 53
+    },
+    {
+      "_id": 76,
+      "subjectId": "agriculture",
+      "nameEn": "Pest Categories",
+      "nameTa": "பூச்சி வகைப்பாடு",
+      "orderIndex": 54
+    },
+    {
+      "_id": 77,
+      "subjectId": "agriculture",
+      "nameEn": "Apiculture & Pollinators",
+      "nameTa": "தேனீ வளர்ப்பு மற்றும் மகரந்தச் சேர்ப்பிகள்",
+      "orderIndex": 55
+    },
+    {
+      "_id": 78,
+      "subjectId": "agriculture",
+      "nameEn": "Agricultural Finance",
+      "nameTa": "வேளாண் நிதி",
+      "orderIndex": 56
+    },
+    {
+      "_id": 79,
+      "subjectId": "agriculture",
+      "nameEn": "Agricultural Credit",
+      "nameTa": "வேளாண் கடன்",
+      "orderIndex": 57
+    },
+    {
+      "_id": 80,
+      "subjectId": "agriculture",
+      "nameEn": "Agricultural Cooperation",
+      "nameTa": "வேளாண் கூட்டுறவு",
+      "orderIndex": 58
+    },
+    {
+      "_id": 81,
+      "subjectId": "agriculture",
+      "nameEn": "Agribusiness",
+      "nameTa": "வேளாண் வணிகம்",
+      "orderIndex": 59
+    },
+    {
+      "_id": 82,
+      "subjectId": "agriculture",
+      "nameEn": "Agricultural Marketing",
+      "nameTa": "வேளாண் சந்தைப்படுத்தல்",
+      "orderIndex": 60
+    },
+    {
+      "_id": 83,
+      "subjectId": "agriculture",
+      "nameEn": "Farm Management",
+      "nameTa": "பண்ணை மேலாண்மை",
+      "orderIndex": 61
+    },
+    {
+      "_id": 84,
+      "subjectId": "agriculture",
+      "nameEn": "Production Economics",
+      "nameTa": "உற்பத்திப் பொருளியல்",
+      "orderIndex": 62
+    },
+    {
+      "_id": 85,
+      "subjectId": "agriculture",
+      "nameEn": "ICT in Agriculture",
+      "nameTa": "வேளாண்மையில் தகவல் தொழில்நுட்பம்",
+      "orderIndex": 63
+    },
+    {
+      "_id": 86,
+      "subjectId": "agriculture",
+      "nameEn": "Agricultural Extension",
+      "nameTa": "வேளாண் விரிவாக்கம்",
+      "orderIndex": 64
+    },
+    {
+      "_id": 87,
+      "subjectId": "agriculture",
+      "nameEn": "Technology Development & Transfer",
+      "nameTa": "தொழில்நுட்ப உருவாக்கம் மற்றும் பரிமாற்றம்",
+      "orderIndex": 65
+    },
+    {
+      "_id": 88,
+      "subjectId": "agriculture",
+      "nameEn": "Agricultural Extension Approaches",
+      "nameTa": "வேளாண் விரிவாக்க அணுகுமுறைகள்",
+      "orderIndex": 66
+    },
+    {
+      "_id": 89,
+      "subjectId": "agriculture",
+      "nameEn": "Communication in Extension",
+      "nameTa": "விரிவாக்கத் தகவல் தொடர்பு",
+      "orderIndex": 67
+    },
+    {
+      "_id": 90,
+      "subjectId": "agriculture",
+      "nameEn": "History of Agricultural Journalism",
+      "nameTa": "வேளாண் பத்திரிகையியல் வரலாறு",
+      "orderIndex": 68
+    },
+    {
+      "_id": 91,
+      "subjectId": "agriculture",
+      "nameEn": "Extension Programmes",
+      "nameTa": "விரிவாக்கத் திட்டங்கள்",
+      "orderIndex": 69
+    },
+    {
+      "_id": 92,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Pathology — Rice",
+      "nameTa": "தாவர நோயியல் — நெல்",
+      "orderIndex": 70
+    },
+    {
+      "_id": 93,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Pathology — Wheat",
+      "nameTa": "தாவர நோயியல் — கோதுமை",
+      "orderIndex": 71
+    },
+    {
+      "_id": 94,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Pathology",
+      "nameTa": "தாவர நோயியல்",
+      "orderIndex": 72
+    },
+    {
+      "_id": 95,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Pathology — Chilli",
+      "nameTa": "தாவர நோயியல் — மிளகாய்",
+      "orderIndex": 73
+    },
+    {
+      "_id": 96,
+      "subjectId": "agriculture",
+      "nameEn": "Bacterial Plant Pathology",
+      "nameTa": "பாக்டீரிய தாவர நோயியல்",
+      "orderIndex": 74
+    },
+    {
+      "_id": 97,
+      "subjectId": "agriculture",
+      "nameEn": "Bacterial Plant Pathology — Rice",
+      "nameTa": "பாக்டீரிய தாவர நோயியல் — நெல்",
+      "orderIndex": 75
+    },
+    {
+      "_id": 98,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Pathology — Resistance",
+      "nameTa": "தாவர நோயியல் — எதிர்ப்புத் திறன்",
+      "orderIndex": 76
+    },
+    {
+      "_id": 99,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Pathology — Wheat Rust",
+      "nameTa": "தாவர நோயியல் — கோதுமை துரு",
+      "orderIndex": 77
+    },
+    {
+      "_id": 100,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Pathology — Bacteriology",
+      "nameTa": "தாவர நோயியல் — பாக்டீரியாலஜி",
+      "orderIndex": 78
+    },
+    {
+      "_id": 101,
+      "subjectId": "agriculture",
+      "nameEn": "Molecular Biology",
+      "nameTa": "மூலக்கூறு உயிரியல்",
+      "orderIndex": 79
+    },
+    {
+      "_id": 102,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Pathology — Host Specificity",
+      "nameTa": "தாவர நோயியல் — புரவலன் சிறப்புத்தன்மை",
+      "orderIndex": 80
+    },
+    {
+      "_id": 103,
+      "subjectId": "agriculture",
+      "nameEn": "Biological Control — Fungicides",
+      "nameTa": "உயிரியல் கட்டுப்பாடு — பூஞ்சைக் கொல்லிகள்",
+      "orderIndex": 81
+    },
+    {
+      "_id": 104,
+      "subjectId": "agriculture",
+      "nameEn": "Biopesticide Quality Standards",
+      "nameTa": "உயிர்க் கொல்லித் தரநிலைகள்",
+      "orderIndex": 82
+    },
+    {
+      "_id": 105,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Pathology — Genetics",
+      "nameTa": "தாவர நோயியல் — மரபியல்",
+      "orderIndex": 83
+    },
+    {
+      "_id": 106,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Disease Management",
+      "nameTa": "தாவர நோய் மேலாண்மை",
+      "orderIndex": 84
+    },
+    {
+      "_id": 107,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Pathology — Physiological Effects",
+      "nameTa": "தாவர நோயியல் — உடலியல் விளைவுகள்",
+      "orderIndex": 85
+    },
+    {
+      "_id": 108,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Pathology — Control",
+      "nameTa": "தாவர நோயியல் — கட்டுப்பாடு",
+      "orderIndex": 86
+    },
+    {
+      "_id": 109,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Pathology — Environment",
+      "nameTa": "தாவர நோயியல் — சூழல்",
+      "orderIndex": 87
+    },
+    {
+      "_id": 110,
+      "subjectId": "agriculture",
+      "nameEn": "Climate Change & Plant Disease",
+      "nameTa": "தட்பவெப்ப மாற்றமும் தாவர நோயும்",
+      "orderIndex": 88
+    },
+    {
+      "_id": 111,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Breeding",
+      "nameTa": "தாவர இனப்பெருக்கவியல்",
+      "orderIndex": 89
+    },
+    {
+      "_id": 112,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Breeding — Mutation",
+      "nameTa": "தாவர இனப்பெருக்கவியல் — பிறழ்வு",
+      "orderIndex": 90
+    },
+    {
+      "_id": 113,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Breeding Methods",
+      "nameTa": "தாவர இனப்பெருக்க முறைகள்",
+      "orderIndex": 91
+    },
+    {
+      "_id": 114,
+      "subjectId": "agriculture",
+      "nameEn": "Oilseed Breeding",
+      "nameTa": "எண்ணெய் வித்து இனப்பெருக்கம்",
+      "orderIndex": 92
+    },
+    {
+      "_id": 115,
+      "subjectId": "agriculture",
+      "nameEn": "Fibre Crop Breeding",
+      "nameTa": "இழைப் பயிர் இனப்பெருக்கம்",
+      "orderIndex": 93
+    },
+    {
+      "_id": 116,
+      "subjectId": "agriculture",
+      "nameEn": "Oilseed Breeding — Disease Resistance",
+      "nameTa": "எண்ணெய் வித்து — நோய் எதிர்ப்புத் திறன்",
+      "orderIndex": 94
+    },
+    {
+      "_id": 117,
+      "subjectId": "agriculture",
+      "nameEn": "Molecular Biology Techniques",
+      "nameTa": "மூலக்கூறு உயிரியல் நுட்பங்கள்",
+      "orderIndex": 95
+    },
+    {
+      "_id": 118,
+      "subjectId": "agriculture",
+      "nameEn": "Molecular Markers",
+      "nameTa": "மூலக்கூறு குறியீடுகள்",
+      "orderIndex": 96
+    },
+    {
+      "_id": 119,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Genetic Engineering",
+      "nameTa": "தாவர மரபணுப் பொறியியல்",
+      "orderIndex": 97
+    },
+    {
+      "_id": 120,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Breeding Objectives",
+      "nameTa": "இனப்பெருக்க நோக்கங்கள்",
+      "orderIndex": 98
+    },
+    {
+      "_id": 121,
+      "subjectId": "agriculture",
+      "nameEn": "QTL Mapping",
+      "nameTa": "QTL வரைபடமிடல்",
+      "orderIndex": 99
+    },
+    {
+      "_id": 122,
+      "subjectId": "agriculture",
+      "nameEn": "Backcross Breeding",
+      "nameTa": "பின் கடத்து இனப்பெருக்கம்",
+      "orderIndex": 100
+    },
+    {
+      "_id": 123,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Breeding — Genetics",
+      "nameTa": "தாவர இனப்பெருக்கவியல் — மரபியல்",
+      "orderIndex": 101
+    },
+    {
+      "_id": 124,
+      "subjectId": "agriculture",
+      "nameEn": "Genetic Engineering — Insect Resistance",
+      "nameTa": "மரபணுப் பொறியியல் — பூச்சி எதிர்ப்பு",
+      "orderIndex": 102
+    },
+    {
+      "_id": 125,
+      "subjectId": "agriculture",
+      "nameEn": "Genetic Engineering — Herbicide Resistance",
+      "nameTa": "மரபணுப் பொறியியல் — களைக்கொல்லி எதிர்ப்பு",
+      "orderIndex": 103
+    },
+    {
+      "_id": 126,
+      "subjectId": "agriculture",
+      "nameEn": "Cytogenetics",
+      "nameTa": "செல்-மரபியல்",
+      "orderIndex": 104
+    },
+    {
+      "_id": 127,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Embryology",
+      "nameTa": "தாவர கருவியலியல்",
+      "orderIndex": 105
+    },
+    {
+      "_id": 128,
+      "subjectId": "agriculture",
+      "nameEn": "Plant Genetic Resources",
+      "nameTa": "தாவர மரபுவள மூலங்கள்",
+      "orderIndex": 106
+    },
+    {
+      "_id": 129,
+      "subjectId": "agriculture",
+      "nameEn": "Cryopreservation",
+      "nameTa": "குளிர் சேமிப்பு",
+      "orderIndex": 107
+    },
+    {
+      "_id": 130,
+      "subjectId": "agriculture",
+      "nameEn": "Genetic Resource Conservation",
+      "nameTa": "மரபுவள பாதுகாப்பு",
+      "orderIndex": 108
+    },
+    {
+      "_id": 131,
+      "subjectId": "agriculture",
+      "nameEn": "In-Situ Conservation",
+      "nameTa": "இயற்கை இருப்பிடப் பாதுகாப்பு",
+      "orderIndex": 109
+    },
+    {
+      "_id": 132,
+      "subjectId": "agriculture",
+      "nameEn": "Sugarcane Genetic Resources",
+      "nameTa": "கரும்பு மரபுவளம்",
+      "orderIndex": 110
+    },
+    {
+      "_id": 133,
+      "subjectId": "agriculture",
+      "nameEn": "Seed Production — Okra",
+      "nameTa": "விதை உற்பத்தி — வெண்டை",
+      "orderIndex": 111
+    },
+    {
+      "_id": 134,
+      "subjectId": "agriculture",
+      "nameEn": "Seed Technology",
+      "nameTa": "விதைத் தொழில்நுட்பம்",
+      "orderIndex": 112
+    },
+    {
+      "_id": 135,
+      "subjectId": "agriculture",
+      "nameEn": "Farm Machinery",
+      "nameTa": "பண்ணை இயந்திரங்கள்",
+      "orderIndex": 113
+    },
+    {
+      "_id": 136,
+      "subjectId": "agriculture",
+      "nameEn": "Vegetable Breeding — Brinjal",
+      "nameTa": "காய்கறி இனப்பெருக்கம் — கத்தரி",
+      "orderIndex": 114
+    },
+    {
+      "_id": 137,
+      "subjectId": "agriculture",
+      "nameEn": "Quarantine",
+      "nameTa": "தனிமைப்படுத்தல்",
+      "orderIndex": 115
+    },
+    {
+      "_id": 138,
+      "subjectId": "agriculture",
+      "nameEn": "Seed Testing",
+      "nameTa": "விதைச் சோதனை",
+      "orderIndex": 116
+    },
+    {
+      "_id": 139,
+      "subjectId": "agriculture",
+      "nameEn": "Botany — Fruit Types",
+      "nameTa": "தாவரவியல் — கனி வகைகள்",
+      "orderIndex": 117
+    },
+    {
+      "_id": 140,
+      "subjectId": "agriculture",
+      "nameEn": "Seed Vigour Testing",
+      "nameTa": "விதை வலிமைச் சோதனை",
+      "orderIndex": 118
+    },
+    {
+      "_id": 141,
+      "subjectId": "agriculture",
+      "nameEn": "Seed Certification",
+      "nameTa": "விதைச் சான்றளிப்பு",
+      "orderIndex": 119
+    },
+    {
+      "_id": 142,
+      "subjectId": "agriculture",
+      "nameEn": "Varietal Identification",
+      "nameTa": "ரகங்களை அடையாளம் காணுதல்",
+      "orderIndex": 120
+    },
+    {
+      "_id": 143,
+      "subjectId": "agriculture",
+      "nameEn": "Seed Legislation",
+      "nameTa": "விதைச் சட்டம்",
+      "orderIndex": 121
+    },
+    {
+      "_id": 144,
+      "subjectId": "agriculture",
+      "nameEn": "Seed Replacement Rate",
+      "nameTa": "விதை மாற்று விகிதம்",
+      "orderIndex": 122
+    },
+    {
+      "_id": 145,
+      "subjectId": "agriculture",
+      "nameEn": "Vegetable Botany — Onion",
+      "nameTa": "காய்கறி தாவரவியல் — வெங்காயம்",
+      "orderIndex": 123
+    },
+    {
+      "_id": 146,
+      "subjectId": "agriculture",
+      "nameEn": "Seed Dormancy",
+      "nameTa": "விதை உறக்கம்",
+      "orderIndex": 124
+    },
+    {
+      "_id": 147,
+      "subjectId": "agriculture",
+      "nameEn": "Seed Health Testing",
+      "nameTa": "விதை சுகாதாரச் சோதனை",
+      "orderIndex": 125
+    },
+    {
+      "_id": 148,
+      "subjectId": "agriculture",
+      "nameEn": "Remote Sensing",
+      "nameTa": "தொலை உணர்தல்",
+      "orderIndex": 126
+    },
+    {
+      "_id": 149,
+      "subjectId": "agriculture",
+      "nameEn": "Agroforestry",
+      "nameTa": "வேளாண் காடு வளர்ப்பு",
+      "orderIndex": 127
+    },
+    {
+      "_id": 150,
+      "subjectId": "agriculture",
+      "nameEn": "Seed Physiology",
+      "nameTa": "விதை உடலியல்",
+      "orderIndex": 128
+    },
+    {
+      "_id": 151,
+      "subjectId": "agriculture",
+      "nameEn": "Micronutrient Fertilisation",
+      "nameTa": "நுண்ணூட்ட உரமிடல்",
+      "orderIndex": 129
+    },
+    {
+      "_id": 152,
+      "subjectId": "agriculture",
+      "nameEn": "Fertiliser Technology",
+      "nameTa": "உரத் தொழில்நுட்பம்",
+      "orderIndex": 130
+    },
+    {
+      "_id": 153,
+      "subjectId": "agriculture",
+      "nameEn": "Soil Mechanics",
+      "nameTa": "மண் இயந்திரவியல்",
+      "orderIndex": 131
+    },
+    {
+      "_id": 154,
+      "subjectId": "agriculture",
+      "nameEn": "Watershed Management",
+      "nameTa": "நீர்நிலைப் பகுதி மேலாண்மை",
+      "orderIndex": 132
+    },
+    {
+      "_id": 155,
+      "subjectId": "agriculture",
+      "nameEn": "Rainwater Harvesting",
+      "nameTa": "மழைநீர் சேகரிப்பு",
+      "orderIndex": 133
+    },
+    {
+      "_id": 156,
+      "subjectId": "agriculture",
+      "nameEn": "Tillage — Puddling",
+      "nameTa": "உழவு — சேறாக்கல்",
+      "orderIndex": 134
+    },
+    {
+      "_id": 157,
+      "subjectId": "agriculture",
+      "nameEn": "Tillage",
+      "nameTa": "உழவு",
+      "orderIndex": 135
+    },
+    {
+      "_id": 158,
+      "subjectId": "agriculture",
+      "nameEn": "Conservation Tillage",
+      "nameTa": "பாதுகாப்பு உழவு",
+      "orderIndex": 136
+    },
+    {
+      "_id": 159,
+      "subjectId": "agriculture",
+      "nameEn": "Antitranspirants",
+      "nameTa": "எதிர்-நீராவிப்போக்குப் பொருள்கள்",
+      "orderIndex": 137
+    },
+    {
+      "_id": 160,
+      "subjectId": "agriculture",
+      "nameEn": "Fruit Crops — Mango",
+      "nameTa": "பழப்பயிர் — மா",
+      "orderIndex": 138
+    },
+    {
+      "_id": 161,
+      "subjectId": "agriculture",
+      "nameEn": "Land Preparation",
+      "nameTa": "நில தயாரிப்பு",
+      "orderIndex": 139
+    },
+    {
+      "_id": 162,
+      "subjectId": "agriculture",
+      "nameEn": "Soil & Water Conservation Structures",
+      "nameTa": "மண்-நீர் பாதுகாப்பு கட்டமைப்புகள்",
+      "orderIndex": 140
+    },
+    {
+      "_id": 163,
+      "subjectId": "agriculture",
+      "nameEn": "Farm Power & Machinery",
+      "nameTa": "பண்ணை சக்தி மற்றும் இயந்திரங்கள்",
+      "orderIndex": 141
+    },
+    {
+      "_id": 164,
+      "subjectId": "agriculture",
+      "nameEn": "Precision Agriculture",
+      "nameTa": "துல்லிய வேளாண்மை",
+      "orderIndex": 142
+    }
+  ],
+  "questionTopicIds": [
+    [
+      7,
+      23
+    ],
+    [
+      8,
+      24
+    ],
+    [
+      9,
+      25
+    ],
+    [
+      10,
+      26
+    ],
+    [
+      11,
+      27
+    ],
+    [
+      12,
+      28
+    ],
+    [
+      96,
+      28
+    ],
+    [
+      200,
+      28
+    ],
+    [
+      13,
+      29
+    ],
+    [
+      36,
+      29
+    ],
+    [
+      197,
+      29
+    ],
+    [
+      14,
+      30
+    ],
+    [
+      15,
+      30
+    ],
+    [
+      16,
+      31
+    ],
+    [
+      17,
+      32
+    ],
+    [
+      19,
+      32
+    ],
+    [
+      18,
+      33
+    ],
+    [
+      20,
+      34
+    ],
+    [
+      24,
+      34
+    ],
+    [
+      21,
+      35
+    ],
+    [
+      23,
+      35
+    ],
+    [
+      22,
+      36
+    ],
+    [
+      25,
+      37
+    ],
+    [
+      26,
+      38
+    ],
+    [
+      27,
+      39
+    ],
+    [
+      28,
+      40
+    ],
+    [
+      33,
+      40
+    ],
+    [
+      29,
+      41
+    ],
+    [
+      30,
+      42
+    ],
+    [
+      31,
+      43
+    ],
+    [
+      32,
+      43
+    ],
+    [
+      34,
+      44
+    ],
+    [
+      35,
+      44
+    ],
+    [
+      37,
+      45
+    ],
+    [
+      38,
+      46
+    ],
+    [
+      39,
+      47
+    ],
+    [
+      40,
+      47
+    ],
+    [
+      41,
+      47
+    ],
+    [
+      42,
+      48
+    ],
+    [
+      51,
+      48
+    ],
+    [
+      43,
+      49
+    ],
+    [
+      44,
+      50
+    ],
+    [
+      45,
+      50
+    ],
+    [
+      46,
+      51
+    ],
+    [
+      54,
+      51
+    ],
+    [
+      56,
+      51
+    ],
+    [
+      57,
+      51
+    ],
+    [
+      187,
+      51
+    ],
+    [
+      47,
+      52
+    ],
+    [
+      49,
+      52
+    ],
+    [
+      48,
+      53
+    ],
+    [
+      50,
+      54
+    ],
+    [
+      52,
+      55
+    ],
+    [
+      53,
+      56
+    ],
+    [
+      55,
+      57
+    ],
+    [
+      58,
+      58
+    ],
+    [
+      59,
+      59
+    ],
+    [
+      60,
+      60
+    ],
+    [
+      61,
+      61
+    ],
+    [
+      62,
+      62
+    ],
+    [
+      90,
+      62
+    ],
+    [
+      63,
+      63
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      67,
+      64
+    ],
+    [
+      65,
+      65
+    ],
+    [
+      66,
+      66
+    ],
+    [
+      69,
+      66
+    ],
+    [
+      80,
+      66
+    ],
+    [
+      68,
+      67
+    ],
+    [
+      78,
+      67
+    ],
+    [
+      82,
+      67
+    ],
+    [
+      70,
+      68
+    ],
+    [
+      73,
+      68
+    ],
+    [
+      77,
+      68
+    ],
+    [
+      71,
+      69
+    ],
+    [
+      72,
+      70
+    ],
+    [
+      74,
+      70
+    ],
+    [
+      75,
+      71
+    ],
+    [
+      159,
+      71
+    ],
+    [
+      76,
+      72
+    ],
+    [
+      79,
+      73
+    ],
+    [
+      81,
+      74
+    ],
+    [
+      125,
+      74
+    ],
+    [
+      83,
+      75
+    ],
+    [
+      84,
+      76
+    ],
+    [
+      85,
+      76
+    ],
+    [
+      86,
+      77
+    ],
+    [
+      87,
+      78
+    ],
+    [
+      88,
+      79
+    ],
+    [
+      89,
+      80
+    ],
+    [
+      91,
+      81
+    ],
+    [
+      92,
+      81
+    ],
+    [
+      93,
+      81
+    ],
+    [
+      94,
+      82
+    ],
+    [
+      95,
+      83
+    ],
+    [
+      97,
+      83
+    ],
+    [
+      99,
+      83
+    ],
+    [
+      100,
+      83
+    ],
+    [
+      102,
+      83
+    ],
+    [
+      103,
+      83
+    ],
+    [
+      104,
+      83
+    ],
+    [
+      105,
+      83
+    ],
+    [
+      106,
+      83
+    ],
+    [
+      98,
+      84
+    ],
+    [
+      101,
+      84
+    ],
+    [
+      107,
+      85
+    ],
+    [
+      109,
+      85
+    ],
+    [
+      108,
+      86
+    ],
+    [
+      110,
+      87
+    ],
+    [
+      111,
+      87
+    ],
+    [
+      112,
+      88
+    ],
+    [
+      113,
+      89
+    ],
+    [
+      114,
+      90
+    ],
+    [
+      115,
+      91
+    ],
+    [
+      116,
+      92
+    ],
+    [
+      117,
+      93
+    ],
+    [
+      118,
+      94
+    ],
+    [
+      132,
+      94
+    ],
+    [
+      135,
+      94
+    ],
+    [
+      119,
+      95
+    ],
+    [
+      120,
+      96
+    ],
+    [
+      131,
+      96
+    ],
+    [
+      121,
+      97
+    ],
+    [
+      122,
+      98
+    ],
+    [
+      123,
+      99
+    ],
+    [
+      124,
+      100
+    ],
+    [
+      126,
+      101
+    ],
+    [
+      127,
+      102
+    ],
+    [
+      128,
+      103
+    ],
+    [
+      129,
+      104
+    ],
+    [
+      130,
+      105
+    ],
+    [
+      133,
+      106
+    ],
+    [
+      134,
+      107
+    ],
+    [
+      136,
+      108
+    ],
+    [
+      137,
+      109
+    ],
+    [
+      138,
+      110
+    ],
+    [
+      139,
+      110
+    ],
+    [
+      140,
+      111
+    ],
+    [
+      141,
+      112
+    ],
+    [
+      142,
+      113
+    ],
+    [
+      157,
+      113
+    ],
+    [
+      143,
+      114
+    ],
+    [
+      144,
+      115
+    ],
+    [
+      145,
+      116
+    ],
+    [
+      146,
+      117
+    ],
+    [
+      147,
+      118
+    ],
+    [
+      177,
+      118
+    ],
+    [
+      148,
+      119
+    ],
+    [
+      149,
+      120
+    ],
+    [
+      150,
+      121
+    ],
+    [
+      151,
+      122
+    ],
+    [
+      152,
+      123
+    ],
+    [
+      153,
+      124
+    ],
+    [
+      154,
+      125
+    ],
+    [
+      155,
+      126
+    ],
+    [
+      156,
+      127
+    ],
+    [
+      158,
+      127
+    ],
+    [
+      182,
+      127
+    ],
+    [
+      160,
+      128
+    ],
+    [
+      161,
+      129
+    ],
+    [
+      162,
+      130
+    ],
+    [
+      164,
+      130
+    ],
+    [
+      163,
+      131
+    ],
+    [
+      165,
+      132
+    ],
+    [
+      166,
+      133
+    ],
+    [
+      167,
+      134
+    ],
+    [
+      175,
+      134
+    ],
+    [
+      168,
+      135
+    ],
+    [
+      169,
+      136
+    ],
+    [
+      170,
+      137
+    ],
+    [
+      171,
+      138
+    ],
+    [
+      172,
+      138
+    ],
+    [
+      173,
+      139
+    ],
+    [
+      174,
+      140
+    ],
+    [
+      176,
+      141
+    ],
+    [
+      185,
+      141
+    ],
+    [
+      178,
+      142
+    ],
+    [
+      179,
+      143
+    ],
+    [
+      180,
+      144
+    ],
+    [
+      181,
+      145
+    ],
+    [
+      183,
+      146
+    ],
+    [
+      184,
+      147
+    ],
+    [
+      186,
+      148
+    ],
+    [
+      188,
+      149
+    ],
+    [
+      189,
+      150
+    ],
+    [
+      190,
+      151
+    ],
+    [
+      191,
+      152
+    ],
+    [
+      192,
+      153
+    ],
+    [
+      193,
+      154
+    ],
+    [
+      194,
+      155
+    ],
+    [
+      195,
+      156
+    ],
+    [
+      196,
+      157
+    ],
+    [
+      198,
+      158
+    ],
+    [
+      199,
+      159
+    ],
+    [
+      201,
+      160
+    ],
+    [
+      202,
+      161
+    ],
+    [
+      203,
+      162
+    ],
+    [
+      204,
+      163
+    ],
+    [
+      205,
+      164
+    ],
+    [
+      206,
+      164
+    ]
+  ]
+}

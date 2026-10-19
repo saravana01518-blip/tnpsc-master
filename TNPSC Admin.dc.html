@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600&display=swap">
+<style>
+body { margin: 0; background: #e9edf5; }
+a { color: #1B3A72; }
+a:hover { color: #F0912D; }
+.ad-tam { font-family: "Noto Sans Tamil", Poppins, system-ui, sans-serif; }
+.ad-num { font-variant-numeric: tabular-nums; }
+.ad-card { transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease; }
+.ad-card:hover { border-color: #C9D5EA; box-shadow: 0 6px 16px rgba(16,36,82,0.08); }
+.ad-card:active { transform: scale(0.996); }
+.ad-row { transition: background 130ms ease; }
+.ad-row:hover { background: #F4F6FB; }
+.ad-icobtn { transition: background 130ms ease, color 130ms ease; }
+.ad-icobtn:hover { background: #EEF2FA; color: #1B3A72; }
+.ad-del:hover { background: #FEF1F1; color: #D64545; }
+.ad-cta { transition: background 140ms ease, box-shadow 140ms ease, transform 120ms ease; }
+.ad-cta:hover { background: #14294F; box-shadow: 0 8px 18px rgba(27,58,114,0.3); }
+.ad-cta:active { transform: scale(0.98); }
+.ad-scroll::-webkit-scrollbar { height: 0; }
+@keyframes adRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.ad-rise { animation: adRise 240ms cubic-bezier(.2,.7,.3,1) both; }
+@keyframes adPulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.ad-pulse { animation: adPulse 1.8s ease-in-out infinite; }
+input:focus-visible, button:focus-visible { outline: 3px solid rgba(240,145,45,0.5); outline-offset: 2px; }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; box-sizing: border-box; display: flex; align-items: flex-start; justify-content: center; gap: 48px; padding: 48px 40px 72px; background: #e9edf5;">
+
+  <div style="width: 262px; padding-top: 8px; display: flex; flex-direction: column; gap: 18px; font-family: Poppins, system-ui, sans-serif;">
+    <img src="assets/tnpsc-master-logo.png" alt="TNPSC Master" style="width: 156px; height: auto; display: block; mix-blend-mode: multiply;">
+    <div>
+      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #F0912D;">Admin panel</div>
+      <p style="font-size: 13px; line-height: 1.7; margin: 9px 0 0; color: #4A5A78; text-wrap: pretty;">Three staff screens — dashboard, question bank, users — on the student app's own navy and flame-orange palette and Poppins type, so admin and student read as one product rather than two.</p>
+    </div>
+    <div style="display: flex; flex-direction: column;">
+      <sc-for list="{{ jumps }}" as="j" hint-placeholder-count="3">
+        <button onClick="{{ j.go }}" style="all: unset; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 0; border-bottom: 1px solid #DDE4F0; font-size: 13.5px; font-weight: 500; color: #1B3A72;">
+          <span>{{ j.label }}</span><span class="ad-num" style="font-size: 11px; color: #93A3C2;">{{ j.num }}</span>
+        </button>
+      </sc-for>
+    </div>
+    <p style="font-size: 11.5px; line-height: 1.6; margin: 0; color: #7C8AA6; text-wrap: pretty;">Search, subject chips, status tabs and pagination are live. Edit and delete open confirmation dialogs.</p>
+  </div>
+
+  <x-import component-from-global-scope="AndroidDevice" from="./android-frame.jsx" hint-size="412px,892px">
+    <div style="height: 828px; display: flex; flex-direction: column; background: #F4F6FB; color: #0F172A; font-family: Poppins, system-ui, sans-serif; font-size: 15px; position: relative;">
+
+      <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+        <div style="flex: 1; box-sizing: border-box; padding: 26px 22px 24px; display: flex; flex-direction: column; background: #F4F6FB;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+            <img src="assets/tnpsc-master-logo.png" alt="TNPSC Master" style="width: 76px; height: 76px; object-fit: contain;">
+            <div style="text-align: center;">
+              <div style="font-size: 21px; font-weight: 700; color: #0F172A; line-height: 1.2;">Admin login</div>
+              <div style="font-size: 12.5px; color: #64748B; margin-top: 5px;">TNPSC Master control panel</div>
+            </div>
+          </div>
+
+          <div style="background: #fff; border: 1px solid #E2E2E8; border-radius: 18px; padding: 20px 18px; margin-top: 26px; display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <div style="{{ s.label }}">Email</div>
+              <div style="{{ s.fieldBox }}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#93A3C2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 7l9 6 9-6"></path></svg>
+                <input value="{{ adminEmail }}" onChange="{{ onAdminEmail }}" placeholder="admin@tnpscmaster.com" style="{{ s.input }}">
+              </div>
+            </div>
+            <div>
+              <div style="{{ s.label }}">Password</div>
+              <div style="{{ s.fieldBox }}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#93A3C2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3"></path><rect x="5" y="11" width="14" height="9" rx="2.5"></rect></svg>
+                <input value="{{ adminPw }}" onChange="{{ onAdminPw }}" type="{{ pwType }}" placeholder="••••••••" style="{{ s.input }}">
+                <button onClick="{{ togglePw }}" class="ad-icobtn" style="all: unset; cursor: pointer; width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; color: #93A3C2;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end;">
+              <button onClick="{{ noop }}" style="all: unset; cursor: pointer; font-size: 12px; font-weight: 600; color: #1B3A72;">Forgot password?</button>
+            </div>
+            <sc-if value="{{ loginError }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size: 12.5px; font-weight: 500; color: #B91C1C; background: #FEF1F1; border-radius: 10px; padding: 9px 11px;">Enter both email and password.</div>
+            </sc-if>
+            <button onClick="{{ doAdminLogin }}" class="ad-cta" style="all: unset; cursor: pointer; box-sizing: border-box; width: 100%; min-height: 48px; border-radius: 12px; background: #1B3A72; color: #fff; font-family: Poppins, system-ui, sans-serif; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center;">Login as admin</button>
+          </div>
+
+          <div style="margin-top: auto; padding-top: 24px; display: flex; justify-content: center;">
+            <a href="TNPSC Quiz v2.dc.html" style="display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; color: #7C8AA6; text-decoration: none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+              Back to student login
+            </a>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
+      <div style="flex: none; background: #fff; border-bottom: 1px solid #E2E2E8; padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+          <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ goDash }}" class="ad-icobtn" style="all: unset; cursor: pointer; width: 34px; height: 34px; margin-left: -6px; border-radius: 9px; display: flex; align-items: center; justify-content: center; color: #334155;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+            </button>
+          </sc-if>
+          <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+            <img src="assets/tnpsc-master-logo.png" alt="TNPSC Master" style="width: 34px; height: 34px; object-fit: contain; border-radius: 9px;">
+          </sc-if>
+          <div style="min-width: 0;">
+            <div style="display: flex; align-items: center; gap: 7px;">
+              <div style="font-size: 15.5px; font-weight: 700; color: #1B3A72; line-height: 1.2;">{{ headTitle }}</div>
+              <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+                <span style="background: #1B3A72; color: #fff; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 5px; letter-spacing: 0.04em;">Admin</span>
+              </sc-if>
+            </div>
+            <div class="ad-num" style="font-size: 11px; color: #64748B; margin-top: 1px;">{{ headSub }}</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; flex: none;">
+          <sc-for list="{{ headActions }}" as="ha" hint-placeholder-count="2">
+            <button onClick="{{ ha.go }}" class="{{ ha.cls }}" style="{{ ha.box }}">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ ha.sw }}" stroke-linecap="round" stroke-linejoin="round"><path d="{{ ha.path }}"></path></svg>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="flex: 1; overflow: auto;">
+
+        <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+          <div class="ad-rise" style="padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 22px;">
+
+            <div class="ad-card" style="background: #fff; border: 1px solid #E2E2E8; border-radius: 14px; padding: 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+              <div style="min-width: 0;">
+                <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #64748B;">Control Panel</div>
+                <div style="font-size: 17.5px; font-weight: 700; color: #1B3A72; line-height: 1.25; margin-top: 3px;">Administrator Overview</div>
+                <div style="font-size: 11.5px; color: #64748B; margin-top: 3px;">TNPSC 2024–25 Recruitment Cycle</div>
+              </div>
+              <div style="flex: none; width: 42px; height: 42px; border-radius: 999px; background: #EEF2FA; border: 1px solid #DDE4F0; color: #1B3A72; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;">AD</div>
+            </div>
+
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px;">
+                <div style="{{ s.sectionCls }}">Key Metrics</div>
+                <div style="display: flex; align-items: center; gap: 6px; background: #EAF7F0; color: #15803D; font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px;">
+                  <span class="ad-pulse" style="width: 6px; height: 6px; border-radius: 999px; background: #22C55E;"></span>Live synced
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 11px;">
+                <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="4">
+                  <div class="ad-card" style="background: #fff; border: 1px solid #E2E2E8; border-radius: 14px; padding: 14px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                      <div style="width: 32px; height: 32px; border-radius: 9px; background: {{ m.icoBg }}; color: {{ m.icoInk }}; display: flex; align-items: center; justify-content: center;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ m.path }}"></path></svg>
+                      </div>
+                      <div style="{{ m.deltaCls }}">{{ m.delta }}</div>
+                    </div>
+                    <div class="ad-num" style="font-size: 23px; font-weight: 700; color: {{ m.valueInk }}; line-height: 1; margin-top: 12px;">{{ m.value }}</div>
+                    <div style="font-size: 11.5px; font-weight: 500; color: #64748B; margin-top: 6px;">{{ m.label }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div>
+              <div style="{{ s.sectionCls }}">Quick Actions</div>
+              <div style="background: #fff; border: 1px solid #E2E2E8; border-radius: 14px; overflow: hidden; margin-top: 11px;">
+                <sc-for list="{{ actions }}" as="q" hint-placeholder-count="4">
+                  <button onClick="{{ q.go }}" class="ad-row" style="all: unset; cursor: pointer; box-sizing: border-box; width: 100%; min-height: 62px; display: flex; align-items: center; gap: 12px; padding: 13px 15px; border-bottom: 1px solid #F0F3F9;">
+                    <div style="flex: none; width: 38px; height: 38px; border-radius: 10px; background: {{ q.icoBg }}; color: {{ q.icoInk }}; display: flex; align-items: center; justify-content: center;">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ q.path }}"></path></svg>
+                    </div>
+                    <div style="flex: 1; min-width: 0;">
+                      <div style="display: flex; align-items: center; gap: 7px;">
+                        <div style="font-size: 14px; font-weight: 600; color: #1E293B; line-height: 1.25;">{{ q.title }}</div>
+                        <sc-if value="{{ q.badge }}" hint-placeholder-val="{{ false }}">
+                          <span class="ad-num" style="background: #FEE2E2; color: #B91C1C; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;">{{ q.badgeText }}</span>
+                        </sc-if>
+                      </div>
+                      <div style="font-size: 11.5px; color: #64748B; margin-top: 2px;">{{ q.sub }}</div>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93A3C2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="background: #EEF2FA; border: 1px solid #DDE4F0; border-radius: 14px; padding: 14px; display: flex; align-items: flex-start; gap: 11px;">
+              <div style="flex: none; color: #1B3A72; margin-top: 1px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 13Z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
+              </div>
+              <div>
+                <div style="font-size: 12.5px; font-weight: 600; color: #1B3A72;">Group 2 Prelims Notification</div>
+                <div style="font-size: 11.5px; line-height: 1.55; color: #475569; margin-top: 3px;">Automated test schedule active. Next scheduled mock publishes Saturday 10:00 AM.</div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isQuestions }}" hint-placeholder-val="{{ false }}">
+          <div class="ad-rise">
+            <div style="background: #fff; border-bottom: 1px solid #E2E2E8; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 0; z-index: 5;">
+              <div style="position: relative; display: flex; align-items: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93A3C2" stroke-width="1.9" stroke-linecap="round" style="position: absolute; left: 11px;"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                <input value="{{ qQuery }}" onChange="{{ onQQuery }}" placeholder="Search by keyword, question ID, or topic..." style="{{ s.search }}">
+              </div>
+              <div class="ad-scroll" style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;">
+                <sc-for list="{{ subjectChips }}" as="c" hint-placeholder-count="5">
+                  <button onClick="{{ c.pick }}" style="{{ c.box }}">{{ c.label }}</button>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="padding: 14px 16px 90px; display: flex; flex-direction: column; gap: 11px;">
+              <sc-for list="{{ questionCards }}" as="qc" hint-placeholder-count="4">
+                <div class="ad-card" style="background: #fff; border: 1px solid #E2E2E8; border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 10px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                    <div style="display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap;">
+                      <span style="{{ qc.tagBox }}">{{ qc.subject }}</span>
+                      <span style="background: #F1F5F9; color: #475569; font-size: 10px; font-weight: 500; padding: 2px 6px; border-radius: 5px;">{{ qc.group }}</span>
+                      <span class="ad-num" style="font-size: 10.5px; color: #93A3C2;">{{ qc.code }}</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 3px; flex: none;">
+                      <button onClick="{{ qc.edit }}" class="ad-icobtn" style="{{ s.rowIco }}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                      </button>
+                      <button onClick="{{ qc.remove }}" class="ad-icobtn ad-del" style="{{ s.rowIco }}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="font-size: 12.5px; font-weight: 600; color: #0F172A; line-height: 1.45;">{{ qc.en }}</div>
+                    <div class="ad-tam" style="font-size: 11.5px; color: #64748B; line-height: 1.6; margin-top: 4px;">{{ qc.ta }}</div>
+                  </div>
+
+                  <div style="padding-top: 9px; border-top: 1px solid #F0F3F9; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                    <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: {{ qc.statusInk }};">
+                      <span style="width: 6px; height: 6px; border-radius: 999px; background: {{ qc.statusDot }};"></span>{{ qc.status }}
+                    </div>
+                    <div class="ad-num" style="{{ qc.metaCls }}">{{ qc.meta }}</div>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ noQuestions }}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 32px 4px; text-align: center; font-size: 13px; color: #93A3C2;">No questions match that search.</div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isUsers }}" hint-placeholder-val="{{ false }}">
+          <div class="ad-rise">
+            <div style="background: #fff; border-bottom: 1px solid #E2E2E8; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 0; z-index: 5;">
+              <div style="position: relative; display: flex; align-items: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#93A3C2" stroke-width="1.9" stroke-linecap="round" style="position: absolute; left: 11px;"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                <input value="{{ uQuery }}" onChange="{{ onUQuery }}" placeholder="Search by name, email, or mobile..." style="{{ s.search }}">
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <div style="display: flex; gap: 6px;">
+                  <sc-for list="{{ statusTabs }}" as="st" hint-placeholder-count="3">
+                    <button onClick="{{ st.pick }}" style="{{ st.box }}">{{ st.label }}</button>
+                  </sc-for>
+                </div>
+                <div style="font-size: 10.5px; font-weight: 500; color: #93A3C2; flex: none;">Sorted by: Recent</div>
+              </div>
+            </div>
+
+            <div style="padding: 12px 16px 24px;">
+              <div style="font-size: 11px; color: #93A3C2; padding: 0 2px 8px;">Tap any aspirant to view full performance &amp; test history</div>
+              <div style="background: #fff; border: 1px solid #E2E2E8; border-radius: 14px; overflow: hidden;">
+                <sc-for list="{{ userRows }}" as="u" hint-placeholder-count="5">
+                  <button onClick="{{ u.open }}" class="ad-row" style="all: unset; cursor: pointer; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-bottom: 1px solid #F0F3F9;">
+                    <div style="{{ u.avatarBox }}">{{ u.initials }}</div>
+                    <div style="flex: 1; min-width: 0;">
+                      <div style="display: flex; align-items: center; gap: 7px;">
+                        <div style="font-size: 12.5px; font-weight: 700; color: #0F172A; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ u.name }}</div>
+                        <span style="{{ u.statusBox }}">{{ u.status }}</span>
+                      </div>
+                      <div style="font-size: 11px; color: #64748B; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ u.email }}</div>
+                      <div style="{{ u.metaCls }}">{{ u.meta }}</div>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93A3C2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="m9 6 6 6-6 6"></path></svg>
+                  </button>
+                </sc-for>
+                <sc-if value="{{ noUsers }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding: 30px 4px; text-align: center; font-size: 13px; color: #93A3C2;">No aspirants match that search.</div>
+                </sc-if>
+              </div>
+
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 2px 0;">
+                <div class="ad-num" style="font-size: 11.5px; color: #64748B;">{{ pageLabel }}</div>
+                <div style="display: flex; gap: 6px;">
+                  <button onClick="{{ prevPage }}" style="{{ prevBox }}">Prev</button>
+                  <button onClick="{{ nextPage }}" style="{{ nextBox }}">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isReports }}" hint-placeholder-val="{{ false }}">
+          <div class="ad-rise" style="padding: 18px 18px 24px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="{{ s.sectionCls }}">Attempts this week</div>
+            <div style="background: #fff; border: 1px solid #E2E2E8; border-radius: 14px; padding: 16px;">
+              <div style="display: flex; align-items: flex-end; gap: 9px; height: 132px;">
+                <sc-for list="{{ chart }}" as="b" hint-placeholder-count="7">
+                  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; height: 100%; justify-content: flex-end;">
+                    <div class="ad-num" style="font-size: 9.5px; font-weight: 600; color: #64748B;">{{ b.value }}</div>
+                    <div style="{{ b.bar }}"></div>
+                    <div style="font-size: 10px; color: #93A3C2;">{{ b.day }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="{{ s.sectionCls }}">Subject accuracy</div>
+            <div style="background: #fff; border: 1px solid #E2E2E8; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 13px;">
+              <sc-for list="{{ accuracyRows }}" as="ar" hint-placeholder-count="4">
+                <div>
+                  <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px;">
+                    <div style="font-size: 12.5px; font-weight: 500; color: #1E293B;">{{ ar.name }}</div>
+                    <div class="ad-num" style="font-size: 12px; font-weight: 700; color: #F0912D;">{{ ar.pct }}</div>
+                  </div>
+                  <div style="height: 6px; border-radius: 999px; background: #EEF2FA; margin-top: 6px; overflow: hidden;">
+                    <div style="height: 6px; border-radius: 999px; background: #F0912D; width: {{ ar.pct }};"></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+      </div>
+
+      <sc-if value="{{ isQuestions }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ openAdd }}" class="ad-cta" style="all: unset; position: absolute; right: 16px; bottom: 82px; z-index: 20; cursor: pointer; box-sizing: border-box; min-height: 44px; padding: 0 17px; border-radius: 999px; background: #1B3A72; color: #fff; font-family: Poppins, system-ui, sans-serif; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 20px rgba(16,36,82,0.26);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>
+          Add Question
+        </button>
+      </sc-if>
+
+      <div style="flex: none; display: flex; background: #fff; border-top: 1px solid #E2E2E8; padding: 7px 10px 6px; box-shadow: 0 -2px 10px rgba(16,36,82,0.05);">
+        <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="4">
+          <button onClick="{{ tb.go }}" style="{{ tb.box }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tb.path }}"></path></svg>
+            <span style="{{ tb.labelCls }}">{{ tb.label }}</span>
+          </button>
+        </sc-for>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ dialog }}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; inset: 0; z-index: 40; background: rgba(15,23,42,0.42); display: flex; align-items: flex-end;">
+          <div class="ad-rise" style="width: 100%; box-sizing: border-box; background: #fff; border-radius: 20px 20px 0 0; padding: 20px 18px 22px;">
+            <div style="width: 38px; height: 4px; border-radius: 999px; background: #E2E2E8; margin: 0 auto 16px;"></div>
+            <div style="display: flex; align-items: flex-start; gap: 12px;">
+              <div style="flex: none; width: 38px; height: 38px; border-radius: 10px; background: {{ dlg.icoBg }}; color: {{ dlg.icoInk }}; display: flex; align-items: center; justify-content: center;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ dlg.path }}"></path></svg>
+              </div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="font-size: 15.5px; font-weight: 700; color: #0F172A; line-height: 1.3;">{{ dlg.title }}</div>
+                <div style="font-size: 12.5px; line-height: 1.6; color: #64748B; margin-top: 5px;">{{ dlg.body }}</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+              <button onClick="{{ closeDialog }}" style="{{ s.ghost }}">Cancel</button>
+              <button onClick="{{ confirmDialog }}" class="ad-cta" style="{{ dlg.confirmBox }}">{{ dlg.confirm }}</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </x-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:820,&quot;height&quot;:980}}">
+const NAVY = '#1B3A72', NAVY2 = '#2B4E8F', ORANGE = '#F0912D', GREEN = '#15803D', RED = '#B91C1C', AMBER = '#B45309';
+
+const QUESTIONS = [
+  { code: '#Q-8902', subject: 'Indian Polity', group: 'Group 2', tone: 'navy',
+    en: 'Who was the first President of independent India and Chairman of Constituent Assembly?',
+    ta: 'சுதந்திர இந்தியாவின் முதல் குடியரசுத் தலைவராகவும் அரசியலமைப்பு நிர்ணய சபையின்...',
+    status: 'Published • 4 options', flagged: false, meta: 'Attempts: 3,820' },
+  { code: '#Q-8901', subject: 'TN History & Culture', group: 'Group 4', tone: 'amber',
+    en: 'Which Chola emperor commissioned the construction of the Brihadisvara Temple at Thanjavur?',
+    ta: 'தஞ்சாவூரில் உள்ள பிரகதீஸ்வரர் கோயிலைக் கட்டிய சோழப் பேரரசர் யார்?',
+    status: 'Published • 4 options', flagged: false, meta: 'Attempts: 5,140' },
+  { code: '#Q-8898', subject: 'Geography of India', group: 'Group 1', tone: 'green',
+    en: 'Identify the pass connecting Tamil Nadu and Kerala through the Western Ghats near Coimbatore:',
+    ta: 'மேற்குத் தொடர்ச்சி மலையில் கோயம்புத்தூர் அருகே தமிழ்நாட்டையும் கேரளாவையும்...',
+    status: 'Flagged for Review', flagged: true, meta: '2 reports' },
+  { code: '#Q-8895', subject: 'General Science', group: 'VAO', tone: 'violet',
+    en: 'What is the SI unit of electric potential difference according to modern physics standards?',
+    ta: 'மின்னழுத்த வேறுபாட்டின் SI அலகு என்ன?',
+    status: 'Published • 4 options', flagged: false, meta: 'Attempts: 2,190' }
+];
+
+const TAG_TONES = {
+  navy:   { bg: '#E3EBFA', ink: NAVY },
+  amber:  { bg: '#FDEBD3', ink: '#8A5A12' },
+  green:  { bg: '#E3F5EA', ink: '#166534' },
+  violet: { bg: '#EDE8FA', ink: '#5B3E9E' }
+};
+
+const CHIPS = [
+  { id: 'all',  label: 'All (14k)' },
+  { id: 'Indian Polity',       label: 'Polity (3.2k)' },
+  { id: 'TN History & Culture', label: 'TN History (4.1k)' },
+  { id: 'Geography of India',   label: 'Geography' },
+  { id: 'General Science',      label: 'Science' }
+];
+
+const USERS = [
+  { initials: 'KV', tone: 'navy',   name: 'Kavitha Vijayakumar', email: 'kavitha.v@gmail.com',      status: 'Active',    meta: 'Group 2 Aspirant · Accuracy: 84%' },
+  { initials: 'SM', tone: 'amber',  name: 'Saravanan Muthu',     email: 'saravanan.m@outlook.com',  status: 'Active',    meta: 'Group 4 Aspirant · Accuracy: 72%' },
+  { initials: 'DR', tone: 'rose',   name: 'Dinesh Ramanathan',   email: 'dinesh.ram92@yahoo.com',   status: 'Suspended', meta: 'Violation: Multiple device logins' },
+  { initials: 'PS', tone: 'indigo', name: 'Priyadharshini S.',   email: 'priya.tnpsc@gmail.com',    status: 'Active',    meta: 'Group 1 Services · Accuracy: 91%' },
+  { initials: 'AN', tone: 'green',  name: 'Anand Natarajan',     email: 'anand.natarajan@gmail.com', status: 'Active',   meta: 'VAO Exam · Accuracy: 78%' }
+];
+
+const AVATAR_TONES = {
+  navy:   { bg: '#E3EBFA', ink: NAVY,      border: '#C9D9F5' },
+  amber:  { bg: '#FDEBD3', ink: '#8A5A12', border: '#F5DCB8' },
+  rose:   { bg: '#FEE2E2', ink: '#9F1239', border: '#F8CDCD' },
+  indigo: { bg: '#E6E8FA', ink: '#3730A3', border: '#CCD0F5' },
+  green:  { bg: '#E3F5EA', ink: '#166534', border: '#C6E9D3' }
+};
+
+const PAGE_SIZE = 5, TOTAL_USERS = 24850;
+
+const s = {
+  sectionCls: 'font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #64748B;',
+  search: 'all: unset; box-sizing: border-box; width: 100%; min-height: 40px; padding: 0 12px 0 36px; background: #F4F6FB; border: 1px solid #E2E2E8; border-radius: 10px; font-family: Poppins, system-ui, sans-serif; font-size: 12.5px; color: #0F172A;',
+  rowIco: 'all: unset; cursor: pointer; width: 28px; height: 28px; border-radius: 7px; display: flex; align-items: center; justify-content: center; color: #64748B;',
+  label: 'font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #1B3A72; margin-bottom: 7px;',
+  fieldBox: 'display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 50px; padding: 0 13px; background: #F7F9FC; border: 1.5px solid #E2E2E8; border-radius: 12px;',
+  input: 'all: unset; flex: 1; min-width: 0; font-family: Poppins, system-ui, sans-serif; font-size: 14px; color: #0F172A; min-height: 46px;',
+  ghost: 'all: unset; cursor: pointer; box-sizing: border-box; flex: 1; min-height: 46px; border-radius: 12px; border: 1.5px solid #DDE4F0; background: #fff; color: #1B3A72; font-family: Poppins, system-ui, sans-serif; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center;'
+};
+
+class Component extends DCLogic {
+  state = { screen: 'login', chip: 'all', qQuery: '', uQuery: '', uStatus: 'All', page: 0, dialog: null,
+    adminEmail: '', adminPw: '', pwShown: false, loginError: false };
+
+  chip(active) {
+    return 'all: unset; cursor: pointer; box-sizing: border-box; flex: none; min-height: 28px; padding: 0 10px; border-radius: 8px; font-family: Poppins, system-ui, sans-serif; font-size: 11px; font-weight: 600; white-space: nowrap; display: flex; align-items: center; '
+      + (active ? 'background: ' + NAVY + '; color: #fff;' : 'background: #fff; border: 1px solid #E2E2E8; color: #475569;');
+  }
+
+  pageBtn(enabled, strong) {
+    return 'all: unset; cursor: ' + (enabled ? 'pointer' : 'not-allowed') + '; box-sizing: border-box; min-height: 30px; padding: 0 11px; border-radius: 8px; border: 1px solid #E2E2E8; background: #fff; font-family: Poppins, system-ui, sans-serif; font-size: 11.5px; font-weight: '
+      + (strong ? '600' : '500') + '; display: flex; align-items: center; color: ' + (enabled ? NAVY : '#93A3C2') + ';';
+  }
+
+  tabBox(active) {
+    return 'all: unset; cursor: pointer; box-sizing: border-box; flex: 1; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: '
+      + (active ? NAVY : '#94A3B8') + ';';
+  }
+
+  headIco(filled) {
+    return filled
+      ? 'all: unset; cursor: pointer; width: 34px; height: 34px; border-radius: 9px; background: ' + NAVY + '; color: #fff; display: flex; align-items: center; justify-content: center;'
+      : 'all: unset; cursor: pointer; width: 34px; height: 34px; border-radius: 9px; color: #475569; display: flex; align-items: center; justify-content: center;';
+  }
+
+  renderVals() {
+    const st = this.state;
+    const q = st.qQuery.trim().toLowerCase();
+    const uq = st.uQuery.trim().toLowerCase();
+
+    const filteredQ = QUESTIONS.filter(x => {
+      const chipOk = st.chip === 'all' || x.subject === st.chip;
+      const qOk = !q || x.en.toLowerCase().includes(q) || x.subject.toLowerCase().includes(q) || x.code.toLowerCase().includes(q);
+      return chipOk && qOk;
+    });
+
+    const filteredU = USERS.filter(x => {
+      const statusOk = st.uStatus === 'All' || x.status === st.uStatus;
+      const qOk = !uq || x.name.toLowerCase().includes(uq) || x.email.toLowerCase().includes(uq);
+      return statusOk && qOk;
+    });
+
+    const heads = {
+      dash:      ['TNPSC Master', 'Administrator · control panel'],
+      questions: ['Manage questions', '14,250 questions total'],
+      users:     ['Users', '24,850 registered aspirants'],
+      reports:   ['Reports', 'Engagement & accuracy']
+    };
+    const head = heads[st.screen] || heads.dash;
+
+    const dialogs = {
+      add:    { title: 'Add a new question', body: 'Opens the bilingual question composer — English and Tamil text, four options, explanation, Samacheer reference and memory shortcut.', confirm: 'Open composer', icoBg: '#E3EBFA', icoInk: NAVY, path: 'M12 5v14M5 12h14' },
+      edit:   { title: 'Edit this question', body: 'You are about to edit a published question. Existing attempt statistics are preserved; students see the revision immediately.', confirm: 'Continue to edit', icoBg: '#E3EBFA', icoInk: NAVY, path: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z' },
+      delete: { title: 'Delete this question?', body: 'This removes the question from every future quiz. Past attempt records are kept for reporting. This cannot be undone.', confirm: 'Delete question', icoBg: '#FEE2E2', icoInk: RED, path: 'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6' },
+      user:   { title: 'Open aspirant profile', body: 'Shows full performance history: every session, subject accuracy, streak, device logins and subscription status.', confirm: 'View profile', icoBg: '#E3EBFA', icoInk: NAVY, path: 'M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM5 20c0-3.6 3.1-5.5 7-5.5s7 1.9 7 5.5' },
+      export: { title: 'Export user list', body: 'Downloads all 24,850 aspirant records as CSV — name, email, mobile, target exam, accuracy and account status.', confirm: 'Download CSV', icoBg: '#E3EBFA', icoInk: NAVY, path: 'M12 3v12m0 0-4-4m4 4 4-4M4 19h16' },
+      settings: { title: 'App settings', body: 'Exam batches, cut-off marks, notification schedules and the daily challenge reset window.', confirm: 'Open settings', icoBg: '#F1F5F9', icoInk: '#334155', path: 'M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M7 16v4' },
+      profile: { title: 'Admin account', body: 'Signed in as AD · admin@tnpscmaster.com. Manage credentials, two-factor authentication, audit log access — or sign out to the admin login.', confirm: 'Sign out', icoBg: '#E3EBFA', icoInk: NAVY, path: 'M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM5 20c0-3.6 3.1-5.5 7-5.5s7 1.9 7 5.5' },
+      flagged: { title: 'Review flagged content', body: '18 items await review — student answer disputes and reported errors across Polity, Geography and Science.', confirm: 'Start review', icoBg: '#FDEBD3', icoInk: AMBER, path: 'M5 21V4h9l-1 3h7l-1.5 5L20 17h-8l1-3H5' }
+    };
+    const dlg = dialogs[st.dialog] || dialogs.add;
+    const isDanger = st.dialog === 'delete';
+
+    const first = filteredU.length ? st.page * PAGE_SIZE + 1 : 0;
+    const last = st.page * PAGE_SIZE + filteredU.length;
+
+    const chartData = [
+      { day: 'Mon', value: 2840 }, { day: 'Tue', value: 3120 }, { day: 'Wed', value: 2960 },
+      { day: 'Thu', value: 3420 }, { day: 'Fri', value: 3180 }, { day: 'Sat', value: 4260 }, { day: 'Sun', value: 3640 }
+    ];
+    const maxVal = 4400;
+
+    return {
+      s: s, dlg: Object.assign({}, dlg, {
+        confirmBox: 'all: unset; cursor: pointer; box-sizing: border-box; flex: 1.3; min-height: 46px; border-radius: 12px; background: ' + (isDanger ? RED : NAVY)
+          + '; color: #fff; font-family: Poppins, system-ui, sans-serif; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center;'
+      }),
+      dialog: !!st.dialog,
+      closeDialog: () => this.setState({ dialog: null }),
+      confirmDialog: () => (st.dialog === 'profile'
+        ? this.setState({ dialog: null, screen: 'login', adminEmail: '', adminPw: '' })
+        : this.setState({ dialog: null })),
+      openAdd: () => this.setState({ dialog: 'add' }),
+
+      isLogin: st.screen === 'login',
+      isApp: st.screen !== 'login',
+      adminEmail: st.adminEmail, adminPw: st.adminPw,
+      pwType: st.pwShown ? 'text' : 'password',
+      togglePw: () => this.setState({ pwShown: !st.pwShown }),
+      onAdminEmail: e => this.setState({ adminEmail: e.target.value, loginError: false }),
+      onAdminPw: e => this.setState({ adminPw: e.target.value, loginError: false }),
+      loginError: st.loginError,
+      noop: () => null,
+      doAdminLogin: () => (st.adminEmail.trim() && st.adminPw.trim()
+        ? this.setState({ screen: 'dash', loginError: false })
+        : this.setState({ loginError: true })),
+      isDash: st.screen === 'dash', isQuestions: st.screen === 'questions',
+      isUsers: st.screen === 'users', isReports: st.screen === 'reports',
+      canBack: st.screen !== 'dash',
+      goDash: () => this.setState({ screen: 'dash' }),
+      headTitle: head[0], headSub: head[1],
+
+      headActions: st.screen === 'dash'
+        ? [
+            { path: 'M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M7 16v4', sw: '1.9', cls: 'ad-icobtn', box: this.headIco(false), go: () => this.setState({ dialog: 'settings' }) },
+            { path: 'M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM5 20c0-3.6 3.1-5.5 7-5.5s7 1.9 7 5.5', sw: '1.9', cls: 'ad-icobtn', box: this.headIco(false), go: () => this.setState({ dialog: 'profile' }) }
+          ]
+        : st.screen === 'questions'
+          ? [{ path: 'M12 5v14M5 12h14', sw: '2.2', cls: 'ad-cta', box: this.headIco(true), go: () => this.setState({ dialog: 'add' }) }]
+          : st.screen === 'users'
+            ? [{ path: 'M12 3v12m0 0-4-4m4 4 4-4M4 19h16', sw: '1.9', cls: 'ad-icobtn', box: this.headIco(false), go: () => this.setState({ dialog: 'export' }) }]
+            : [],
+
+      jumps: [
+        { num: '00', label: 'Admin login', go: () => this.setState({ screen: 'login' }) },
+        { num: '01', label: 'Admin dashboard', go: () => this.setState({ screen: 'dash' }) },
+        { num: '02', label: 'Manage questions', go: () => this.setState({ screen: 'questions' }) },
+        { num: '03', label: 'Users', go: () => this.setState({ screen: 'users' }) },
+        { num: '04', label: 'Reports', go: () => this.setState({ screen: 'reports' }) }
+      ],
+
+      metrics: [
+        { value: '14,250', label: 'Total questions', delta: '+140 wk', deltaCls: 'font-size: 10.5px; font-weight: 600; color: #15803D;', valueInk: NAVY, icoBg: '#F1F5F9', icoInk: NAVY, path: 'M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7v.5M12 17.5h.01M4 5h16v14H4z' },
+        { value: '24,850', label: 'Active users', delta: '+12%', deltaCls: 'font-size: 10.5px; font-weight: 600; color: #15803D;', valueInk: NAVY, icoBg: '#F1F5F9', icoInk: NAVY, path: 'M16 20v-2a4 4 0 0 0-8 0v2M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM20 20v-2a3.5 3.5 0 0 0-3-3.4' },
+        { value: '18', label: 'Pending reviews', delta: 'Action', deltaCls: 'font-size: 9.5px; font-weight: 700; color: ' + AMBER + '; background: #FDEBD3; padding: 2px 6px; border-radius: 5px;', valueInk: AMBER, icoBg: '#FDEBD3', icoInk: AMBER, path: 'M5 21V4h9l-1 3h7l-1.5 5L20 17h-8l1-3H5' },
+        { value: '3,420', label: "Today's attempts", delta: 'Today', deltaCls: 'font-size: 10.5px; font-weight: 600; color: #64748B;', valueInk: NAVY, icoBg: '#F1F5F9', icoInk: NAVY, path: 'm4.5 12.5 3 3 6-7M14 19h6M14 14h6M14 9h6' }
+      ],
+
+      actions: [
+        { title: 'Manage questions', sub: 'Add, edit, filter syllabus MCQs', badge: false, badgeText: '', icoBg: '#E3EBFA', icoInk: NAVY, path: 'M4 6h9M4 12h6M4 18h6M18.5 4.5 21 7l-7.5 7.5-3 .5.5-3Z', go: () => this.setState({ screen: 'questions' }) },
+        { title: 'Review flagged content', sub: 'Student reports & answer disputes', badge: true, badgeText: '18', icoBg: '#FDEBD3', icoInk: AMBER, path: 'M5 21V4h9l-1 3h7l-1.5 5L20 17h-8l1-3H5', go: () => this.setState({ dialog: 'flagged' }) },
+        { title: 'View users', sub: 'Aspirant roster & subscription status', badge: false, badgeText: '', icoBg: '#E6E8FA', icoInk: NAVY, path: 'M16 20v-2a4 4 0 0 0-8 0v2M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM20 20v-2a3.5 3.5 0 0 0-3-3.4', go: () => this.setState({ screen: 'users' }) },
+        { title: 'App settings', sub: 'Exam batches, cutoffs, notifications', badge: false, badgeText: '', icoBg: '#F1F5F9', icoInk: '#334155', path: 'M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M7 16v4', go: () => this.setState({ dialog: 'settings' }) }
+      ],
+
+      qQuery: st.qQuery,
+      onQQuery: e => this.setState({ qQuery: e.target.value }),
+      subjectChips: CHIPS.map(c => ({ label: c.label, box: this.chip(st.chip === c.id), pick: () => this.setState({ chip: c.id }) })),
+      questionCards: filteredQ.map(x => {
+        const tone = TAG_TONES[x.tone];
+        return {
+          code: x.code, subject: x.subject, group: x.group, en: x.en, ta: x.ta, status: x.status, meta: x.meta,
+          tagBox: 'background: ' + tone.bg + '; color: ' + tone.ink + '; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px;',
+          statusInk: x.flagged ? AMBER : GREEN,
+          statusDot: x.flagged ? '#F59E0B' : '#22C55E',
+          metaCls: x.flagged ? 'font-size: 11px; font-weight: 700; color: ' + RED + ';' : 'font-size: 11px; color: #64748B;',
+          edit: () => this.setState({ dialog: 'edit' }),
+          remove: () => this.setState({ dialog: 'delete' })
+        };
+      }),
+      noQuestions: filteredQ.length === 0,
+
+      uQuery: st.uQuery,
+      onUQuery: e => this.setState({ uQuery: e.target.value, page: 0 }),
+      statusTabs: [
+        { id: 'All', label: 'All (24.8k)' }, { id: 'Active', label: 'Active' }, { id: 'Suspended', label: 'Suspended' }
+      ].map(t => ({ label: t.label, box: this.chip(st.uStatus === t.id), pick: () => this.setState({ uStatus: t.id, page: 0 }) })),
+      userRows: filteredU.map(u => {
+        const tone = AVATAR_TONES[u.tone];
+        const suspended = u.status === 'Suspended';
+        return {
+          initials: u.initials, name: u.name, email: u.email, status: u.status, meta: u.meta,
+          avatarBox: 'flex: none; width: 38px; height: 38px; border-radius: 999px; background: ' + tone.bg + '; color: ' + tone.ink
+            + '; border: 1px solid ' + tone.border + '; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700;',
+          statusBox: 'flex: none; background: ' + (suspended ? '#FEE2E2' : '#E3F5EA') + '; color: ' + (suspended ? '#9F1239' : '#166534')
+            + '; font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px;',
+          metaCls: 'font-size: 10px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; '
+            + (suspended ? 'font-weight: 600; color: #BE123C;' : 'color: #93A3C2;'),
+          open: () => this.setState({ dialog: 'user' })
+        };
+      }),
+      noUsers: filteredU.length === 0,
+      pageLabel: 'Showing ' + first + '–' + last + ' of ' + TOTAL_USERS.toLocaleString(),
+      prevBox: this.pageBtn(st.page > 0, false),
+      nextBox: this.pageBtn(true, true),
+      prevPage: () => this.setState({ page: Math.max(0, st.page - 1) }),
+      nextPage: () => this.setState({ page: st.page + 1 }),
+
+      chart: chartData.map(c => ({
+        day: c.day, value: c.value.toLocaleString(),
+        bar: 'width: 100%; border-radius: 6px 6px 0 0; background: ' + (c.value === 4260 ? ORANGE : '#C9D9F5') + '; height: ' + Math.round((c.value / maxVal) * 88) + 'px;'
+      })),
+      accuracyRows: [
+        { name: 'Indian Polity', pct: '84%' }, { name: 'TN History & Culture', pct: '76%' },
+        { name: 'Geography of India', pct: '68%' }, { name: 'General Science', pct: '61%' }
+      ],
+
+      tabs: [
+        { label: 'Dashboard', screen: 'dash', path: 'M4 13h7V4H4ZM13 9h7V4h-7ZM13 20h7v-9h-7ZM4 20h7v-5H4Z' },
+        { label: 'Questions', screen: 'questions', path: 'M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7v.5M12 17.5h.01M4 5h16v14H4z' },
+        { label: 'Users', screen: 'users', path: 'M16 20v-2a4 4 0 0 0-8 0v2M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM20 20v-2a3.5 3.5 0 0 0-3-3.4' },
+        { label: 'Reports', screen: 'reports', path: 'M4 19V9M10 19V5M16 19v-7M22 19H2' }
+      ].map(tb => {
+        const active = st.screen === tb.screen;
+        return {
+          label: tb.label, path: tb.path, box: this.tabBox(active),
+          labelCls: 'font-family: Poppins, system-ui, sans-serif; font-size: 10px; font-weight: ' + (active ? '700' : '500') + '; line-height: 1.3;',
+          go: () => this.setState({ screen: tb.screen })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

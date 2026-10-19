@@ -1,0 +1,46 @@
+{
+ "_id": 787,
+ "topicId": 187,
+ "difficultyLevel": "HARD",
+ "textEn": "The exception of grave and sudden provocation is not available if - provocation is",
+ "textTa": "ஆத்திரமூட்டல் பின்வருமாறு இருந்தால், கடுமையான மற்றும் திடீர் ஆத்திரமூட்டல் விதிவிலக்கு கிடைக்காது.",
+ "explanationEn": "Provocation exception is lost if provocation is sought by the offender; as keyed, the option on religious ceremony is chosen.",
+ "explanationTa": "குற்றவாளி தானே ஆத்திரமூட்டினால் விதிவிலக்கு இல்லை; விடை மதச்சடங்கு தொடர்பானது.",
+ "samacheerRef": null,
+ "memoryTipEn": "Self-provoked: no exception.",
+ "memoryTipTa": "தானே தூண்டினால் விலக்கு இல்லை.",
+ "pyqYear": 2024,
+ "isActive": true,
+ "options": [
+  {
+   "id": 3140,
+   "textEn": "Sought or voluntarily provoked by the offender as an excuse for killing or doing harm to any person",
+   "textTa": "ஆத்திரமூட்டுதலானது, குற்றவாளியால் நாடப்பட்டதாகவோ அல்லது தன்னிச்சையாகத் தூண்டப்பட்டதாகவே இருத்தல் கூடாது",
+   "isCorrect": false,
+   "orderIndex": 0
+  },
+  {
+   "id": 3141,
+   "textEn": "Given by anything done in exercise of religious ceremony",
+   "textTa": "ஆத்திரமூட்டுதல், ஒரு மதச்சடங்கு மூலம் செய்யப்பட்டிருக்குடையது",
+   "isCorrect": true,
+   "orderIndex": 1
+  },
+  {
+   "id": 3142,
+   "textEn": "Given by anything done by a public servant in lawful exercise of power",
+   "textTa": "ஆத்திரமூட்டுதல், ஒரு பொது ஊழியர் சட்டப்படி செலுத்திய அதிகாரங்கள் வெற்றினாலேனும் ஏற்டாதாக இருத்தல் கூடாது",
+   "isCorrect": false,
+   "orderIndex": 2
+  },
+  {
+   "id": 3143,
+   "textEn": "Given by anything done in lawful exercise of Right to private defence",
+   "textTa": "ஆத்திரமூட்டுதல், தற்காப்புரிமையைச் சட்டப்படி பயன்படுத்தும்போது ஏற்பட்டிருத்தல் கூடாது",
+   "isCorrect": false,
+   "orderIndex": 3
+  }
+ ],
+ "createdAt": "2026-10-10T05:00:02.869Z",
+ "updatedAt": "2026-10-10T05:00:02.869Z"
+}

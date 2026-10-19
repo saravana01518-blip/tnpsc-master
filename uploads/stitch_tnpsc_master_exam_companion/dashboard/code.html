@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TNPSC Master - Home</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-background": "#1a1c1d",
+                    "secondary": "#7e5700",
+                    "on-error-container": "#93000a",
+                    "background": "#f9f9fb",
+                    "secondary-fixed-dim": "#ffba38",
+                    "on-tertiary-fixed": "#00201b",
+                    "on-primary-container": "#8690ee",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#bdc2ff",
+                    "on-surface-variant": "#454652",
+                    "primary": "#000666",
+                    "surface-container": "#eeeef0",
+                    "surface-bright": "#f9f9fb",
+                    "primary-fixed": "#e0e0ff",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e2e2e4",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#97f3e2",
+                    "outline-variant": "#c6c5d4",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e2e2e4",
+                    "on-primary-fixed": "#000767",
+                    "surface": "#f9f9fb",
+                    "tertiary-container": "#003730",
+                    "inverse-surface": "#2f3132",
+                    "on-secondary-fixed": "#281900",
+                    "outline": "#767683",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "on-secondary-fixed-variant": "#604100",
+                    "on-surface": "#1a1c1d",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f3f3f5",
+                    "on-tertiary-container": "#49a797",
+                    "inverse-on-surface": "#f0f0f2",
+                    "on-secondary-container": "#6a4800",
+                    "secondary-fixed": "#ffdeac",
+                    "primary-container": "#1a237e",
+                    "on-primary-fixed-variant": "#343d96",
+                    "on-tertiary-fixed-variant": "#005047",
+                    "tertiary": "#00201b",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d9dadc",
+                    "secondary-container": "#feb300",
+                    "tertiary-fixed-dim": "#7ad7c6",
+                    "surface-container-high": "#e8e8ea",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#4c56af"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "12px",
+                    "base": "4px",
+                    "sm": "16px",
+                    "md": "24px",
+                    "xl": "48px",
+                    "xs": "8px",
+                    "lg": "32px",
+                    "edge-margin": "20px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md-mobile": ["22px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-edge-margin h-16 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline docked full-width top-0">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="menu">menu</span>
+<img alt="TNPSC Master Logo" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMU7JaCXvqmfcpLfLwVq2t07BFf2JtkVvs1c_Yml0qAgokbVglLv_iy2RA5kcF0vVapu8py62wUKMdld1LjgGSAYEx4Pzxqx-ACbTYZaoQnblUF95p-yMc6S6vmHP8aeYOnaF8_pUQoeHhJbpiIXb098_xVrPLsGKbiss2r7Lpwn9Ta-E1lUFN7Remba06y73JnOL5F41NlyIqn_DvasnyFK9KqE_te9H202QWv88g5Pv9r8nDNLJBBA"/>
+<h1 class="font-headline-md-mobile text-headline-md-mobile text-primary dark:text-primary-fixed font-bold md:font-headline-sm md:text-headline-sm">TNPSC Master</h1>
+</div>
+<!-- Bilingual Toggle (Segmented Control Style) -->
+<div class="flex bg-surface-container-low rounded-full p-[2px] items-center text-primary dark:text-primary-fixed">
+<div class="bg-secondary text-on-secondary px-sm py-[2px] rounded-full font-label-md text-label-md">
+                தமிழ்
+            </div>
+<div class="px-sm py-[2px] rounded-full font-label-md text-label-md text-on-surface-variant">
+                EN
+            </div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-28 px-edge-margin flex flex-col gap-md max-w-2xl mx-auto">
+<!-- Greeting Section -->
+<section>
+<h2 class="font-headline-sm text-headline-sm text-primary">Welcome back, Aspirant!</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">Let's continue your journey to success.</p>
+</section>
+<!-- Daily Goal Section -->
+<section class="bg-surface border border-outline-variant rounded-xl p-sm shadow-sm flex flex-col gap-xs">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                    Daily Goal
+                </h3>
+<span class="font-label-md text-label-md text-secondary">60%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3 of 5 study modules completed today.</p>
+<div class="w-full h-2 bg-surface-container-high rounded-full mt-base overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 60%;"></div>
+</div>
+</section>
+<!-- Continue Learning Section -->
+<section class="bg-primary-fixed border border-outline-variant rounded-xl p-sm shadow-sm flex flex-col gap-sm">
+<h3 class="font-label-md text-label-md text-primary-container uppercase">Continue Learning</h3>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="bg-surface p-xs rounded-lg text-primary">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-background font-semibold">Indian Polity</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">இந்திய அரசியல்</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-sm py-xs rounded-full font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors">
+                    Resume
+                </button>
+</div>
+</section>
+<!-- Quick Links Grid -->
+<section class="flex flex-col gap-xs">
+<h3 class="font-headline-sm text-headline-sm text-primary">Explore Courses</h3>
+<div class="grid grid-cols-2 gap-xs md:gap-sm mt-xs">
+<!-- Group 1 -->
+<button class="bg-surface border border-outline-variant rounded-xl p-sm flex flex-col items-start gap-xs hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<div class="text-left">
+<div class="font-body-md text-body-md font-semibold text-on-background">Group 1 Services</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">தொகுதி 1</div>
+</div>
+</button>
+<!-- Group 2 -->
+<button class="bg-surface border border-outline-variant rounded-xl p-sm flex flex-col items-start gap-xs hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[32px]" style="font-variation-settings: 'FILL' 1;">work</span>
+<div class="text-left">
+<div class="font-body-md text-body-md font-semibold text-on-background">Group 2 & 2A</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">தொகுதி 2</div>
+</div>
+</button>
+<!-- Group 4 -->
+<button class="bg-surface border border-outline-variant rounded-xl p-sm flex flex-col items-start gap-xs hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-on-primary-container text-[32px]" style="font-variation-settings: 'FILL' 1;">description</span>
+<div class="text-left">
+<div class="font-body-md text-body-md font-semibold text-on-background">Group 4</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">தொகுதி 4</div>
+</div>
+</button>
+<!-- VAO -->
+<button class="bg-surface border border-outline-variant rounded-xl p-sm flex flex-col items-start gap-xs hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-tertiary-container text-[32px]" style="font-variation-settings: 'FILL' 1;">real_estate_agent</span>
+<div class="text-left">
+<div class="font-body-md text-body-md font-semibold text-on-background">VAO</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">கிராம நிர்வாக அலுவலர்</div>
+</div>
+</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-20 bg-surface-container-lowest dark:bg-on-background px-base border-t border-outline-variant dark:border-outline shadow-sm docked full-width bottom-0">
+<!-- Active: Home -->
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold active:opacity-80 transition-opacity w-full h-full hover:bg-surface-container dark:hover:bg-surface-container-highest">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md mt-base">Home</span>
+</button>
+<!-- Inactive: Learn -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant active:opacity-80 transition-opacity w-full h-full hover:bg-surface-container dark:hover:bg-surface-container-highest">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-md text-label-md mt-base font-normal">Learn</span>
+</button>
+<!-- Inactive: Practice -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant active:opacity-80 transition-opacity w-full h-full hover:bg-surface-container dark:hover:bg-surface-container-highest">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-label-md text-label-md mt-base font-normal">Practice</span>
+</button>
+<!-- Inactive: Profile -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant active:opacity-80 transition-opacity w-full h-full hover:bg-surface-container dark:hover:bg-surface-container-highest">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md mt-base font-normal">Profile</span>
+</button>
+</nav>
+</body></html>

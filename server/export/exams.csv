@@ -1,0 +1,6 @@
+﻿id,num,name_en,name_ta,order_index,subject_ids
+g1,I,TNPSC Group 1,டி.என்.பி.எஸ்.சி. குரூப் 1,1,tamil gs apt
+g2,II,TNPSC Group 2,டி.என்.பி.எஸ்.சி. குரூப் 2,2,tamil gs apt
+g2a,IIA,TNPSC Group 2A,டி.என்.பி.எஸ்.சி. குரூப் 2A,3,tamil gs apt
+g4,IV,TNPSC Group 4,டி.என்.பி.எஸ்.சி. குரூப் 4,4,tamil gs apt
+vao,V,VAO,கிராம நிர்வாக அலுவலர்,5,tamil gs apt agriculture

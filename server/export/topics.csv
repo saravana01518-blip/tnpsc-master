@@ -1,0 +1,38 @@
+﻿id,subject_id,name_en,name_ta,order_index,question_count
+165,agriculture,Agronomy & Crop Production,வேளாண் பயிரியல் மற்றும் பயிர் உற்பத்தி,1,15
+166,agriculture,Soil Science & Plant Nutrition,மண்ணியல் மற்றும் தாவர ஊட்டச்சத்து,2,27
+167,agriculture,Irrigation & Water Management,நீர்ப்பாசனம் மற்றும் நீர் மேலாண்மை,3,14
+168,agriculture,Weed Science,களையியல்,4,8
+169,agriculture,Agricultural Meteorology & Climate Change,வேளாண் வானிலையியல் மற்றும் தட்பவெப்ப மாற்றம்,5,7
+170,agriculture,Entomology & Pest Management,பூச்சியியல் மற்றும் பூச்சி மேலாண்மை,6,28
+171,agriculture,Plant Pathology,தாவர நோயியல்,7,20
+172,agriculture,Plant Breeding & Genetics,தாவர இனப்பெருக்கவியல் மற்றும் மரபியல்,8,15
+173,agriculture,Agricultural Biotechnology,வேளாண் உயிரித் தொழில்நுட்பம்,9,8
+174,agriculture,Plant Genetic Resources,தாவர மரபுவள மூலங்கள்,10,6
+175,agriculture,Seed Technology,விதைத் தொழில்நுட்பம்,11,14
+176,agriculture,Horticulture,தோட்டக்கலை,12,3
+177,agriculture,Agricultural Economics & Marketing,வேளாண் பொருளியல் மற்றும் சந்தைப்படுத்தல்,13,18
+178,agriculture,Agricultural Extension,வேளாண் விரிவாக்கம்,14,12
+179,agriculture,Farm Machinery & Precision Agriculture,பண்ணை இயந்திரவியல் மற்றும் துல்லிய வேளாண்மை,15,5
+15,apt,Number System,எண் அமைப்பு,1,5
+16,apt,Percentage,சதவீதம்,2,2
+17,apt,Ratio,விகிதம்,3,0
+18,apt,Profit and Loss,லாபம் மற்றும் நட்டம்,4,0
+19,apt,Time and Work,காலம் மற்றும் வேலை,5,0
+20,apt,Interest,வட்டி,6,0
+21,apt,Reasoning,தருக்க அறிவு,7,23
+22,apt,Data Interpretation,தரவு விளக்கம்,8,0
+7,gs,History,வரலாறு,1,6
+8,gs,Tamil Nadu History & Culture,தமிழ்நாடு வரலாறு மற்றும் பண்பாடு,2,12
+9,gs,Indian Polity,இந்திய அரசியல் அமைப்பு,3,23
+10,gs,Indian Economy,இந்திய பொருளாதாரம்,4,9
+11,gs,Geography,புவியியல்,5,5
+12,gs,Science,அறிவியல்,6,12
+13,gs,Environment,சுற்றுச்சூழல்,7,10
+14,gs,Current Affairs,நடப்பு நிகழ்வுகள்,8,18
+1,tamil,Grammar,இலக்கணம்,1,32
+2,tamil,Literature,இலக்கியம்,2,12
+3,tamil,Thirukkural,திருக்குறள்,3,1
+4,tamil,Sangam Literature,சங்க இலக்கியம்,4,1
+5,tamil,Tamil Scholars,தமிழ் அறிஞர்கள்,5,2
+6,tamil,Vocabulary,சொல்வளம்,6,14

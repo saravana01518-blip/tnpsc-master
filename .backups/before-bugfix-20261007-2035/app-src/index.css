@@ -1,0 +1,113 @@
+/* Fonts. Loaded from Google for now — bundle them into the APK before release
+   so the app renders correctly with no network. Android carries a Tamil face of
+   its own, so this degrades to a usable fallback rather than tofu. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/**
+ * Tailwind's palette points at the same --tm-* variables the older screens use
+ * and theme.ts rewrites on every light/dark switch. One source of truth, and
+ * `bg-card` in a Tailwind screen tracks the theme exactly like the inline
+ * styles elsewhere do.
+ */
+@theme {
+  --color-navy: #1b3a72;
+  --color-navy-2: #2b4e8f;
+  --color-orange: #f0912d;
+  --color-correct: #1e9e62;
+  --color-wrong: #d64545;
+
+  --color-page: var(--tm-page-bg);
+  --color-card: var(--tm-card-bg);
+  --color-edge: var(--tm-card-border);
+  --color-hairline: var(--tm-hairline);
+  --color-chip: var(--tm-chip-bg);
+  --color-field: var(--tm-field-bg);
+  --color-track: var(--tm-track-bg);
+  --color-ink: var(--tm-text);
+  --color-ink-navy: var(--tm-navy-ink);
+  --color-muted-1: var(--tm-muted1);
+  --color-muted-2: var(--tm-muted2);
+  --color-muted-3: var(--tm-muted3);
+
+  --font-sans: Poppins, system-ui, sans-serif;
+  --font-tamil: 'Noto Sans Tamil', Poppins, system-ui, sans-serif;
+}
+
+:root {
+  /* Seeded so the very first paint is not unstyled; theme.ts overwrites these
+     on mount and on every light/dark switch. */
+  --tm-page-bg: #f4f6fb;
+  --tm-card-bg: #ffffff;
+  --tm-card-border: #e4eaf5;
+  --tm-hairline: #f0f3f9;
+  --tm-chip-bg: #eef2fa;
+  --tm-field-bg: #f7f9fc;
+  --tm-track-bg: #f4f6fb;
+  --tm-text: #101828;
+  --tm-muted1: #667085;
+  --tm-muted2: #7c8aa6;
+  --tm-muted3: #93a3c2;
+  --tm-navy-ink: #1b3a72;
+  --tm-navy2-ink: #2b4e8f;
+  --tm-error-bg: #fef1f1;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--tm-page-bg);
+  color: var(--tm-text);
+  font-family: Poppins, system-ui, sans-serif;
+  /* Keeps content clear of the Android status bar and gesture pill. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  /* The WebView is the whole app: no bounce, no accidental horizontal pan. */
+  overscroll-behavior: none;
+  overflow-x: hidden;
+}
+
+input,
+select,
+button {
+  font-family: inherit;
+}
+
+/* Android zooms any field whose text is under 16px on focus, and the design
+   calls for 14.5px. The viewport meta in index.html pins the scale instead —
+   a font-size rule here would lose to the inline styles on each field. */
+
+::placeholder {
+  color: var(--tm-muted3);
+  opacity: 1;
+}
+
+.tm-cta {
+  transition: background 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+}
+.tm-cta:active {
+  transform: scale(0.99);
+}
+
+.tm-ghost {
+  transition: background 140ms ease, border-color 140ms ease;
+}
+.tm-ghost:active {
+  transform: scale(0.995);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(240, 145, 45, 0.55);
+  outline-offset: 2px;
+}

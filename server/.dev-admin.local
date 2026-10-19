@@ -1,0 +1,4 @@
+# Temporary local-only admin for UI work. Delete the account when finished:
+#   node scripts/_tmp-del.mjs   (or ask Claude)
+email=uiwork@example.com
+password=dev3gzp49qpkl

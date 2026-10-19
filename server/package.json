@@ -1,0 +1,41 @@
+{
+  "name": "tnpsc-master-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MongoDB Atlas-backed API for the TNPSC Master quiz app (Mongoose)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:dev": "node scripts/dev-db.js",
+    "db:uri": "node scripts/set-mongodb-uri.mjs",
+    "db:setup": "node scripts/setup-db.js",
+    "db:reset": "node scripts/reset-db.js",
+    "import:questions": "node scripts/import-questions.js",
+    "export:csv": "node scripts/export-csv.js",
+    "test": "node test/api.mjs && node test/scripts.mjs && node test/standalone.mjs",
+    "test:api": "node test/api.mjs",
+    "test:scripts": "node test/scripts.mjs",
+    "test:standalone": "node test/standalone.mjs",
+    "db:migrate": "node scripts/migrate-to-atlas.js",
+    "make:admin": "node scripts/make-admin.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "csv-parse": "^7.0.2",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.9.4"
+  },
+  "devDependencies": {
+    "mongodb": "~7.5.0",
+    "mongodb-memory-server": "^11.2.0"
+  }
+}

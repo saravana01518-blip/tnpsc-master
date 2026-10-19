@@ -1,0 +1,94 @@
+[
+ {
+  "_id": 654,
+  "topicId": 7,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "The Aligarh Movement was based on which of the following?",
+  "textTa": "அலிகார் இயக்கம் பின்வருவனவற்றில் எதை அடிப்படையாகக் கொண்டது ?",
+  "explanationEn": "Sir Syed Ahmad Khan's Aligarh Movement worked for modern education and socio-religious reform among Muslims, centred on the MAO College (1875).",
+  "explanationTa": "சர் சையது அகமது கானின் அலிகார் இயக்கம் முஸ்லீம்களிடையே நவீனக் கல்வி, சமூக-மத சீர்திருத்தத்துக்காகப் பாடுபட்டது.",
+  "samacheerRef": "Class 10 Social Science – History – Reform Movements",
+  "memoryTipEn": "Aligarh = Syed Ahmad Khan.",
+  "memoryTipTa": "அலிகார் = சையது அகமது கான்.",
+  "pyqYear": 2024,
+  "isActive": true,
+  "options": [
+   {
+    "id": 2608,
+    "textEn": "Hindu – Muslim Amity",
+    "textTa": "இந்து – முஸ்லீம் நட்பு",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 2609,
+    "textEn": "Socio – religious reform in the muslim community",
+    "textTa": "முஸ்லீம் சமூகத்தில் சமூக – மத சீர்த்திருத்தம்",
+    "isCorrect": true,
+    "orderIndex": 1
+   },
+   {
+    "id": 2610,
+    "textEn": "Anglo – muslim alliance as the only means of muslim security and solidarity",
+    "textTa": "முஸ்லீம்களின் பாதுகாப்பு மற்றும் ஒற்றுமைக்காக ஆங்கிலேயர் முஸ்லீம் கூட்டணி",
+    "isCorrect": false,
+    "orderIndex": 2
+   },
+   {
+    "id": 2611,
+    "textEn": "None of the above",
+    "textTa": "மேற்கண்ட எவையும் இல்லை",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-10-10T05:00:01.588Z",
+  "updatedAt": "2026-10-10T05:32:57.965Z"
+ },
+ {
+  "_id": 799,
+  "topicId": 187,
+  "difficultyLevel": "MEDIUM",
+  "textEn": "‘Test Identification Parade’ as such is not a substantive piece of evidence” – held in",
+  "textTa": "சோதனை அடையாள அணிவகுப்பினை அப்படியே நிலைமுறை சான்றாக எடுத்துக்கொள்ள முடியாதென கூறிய வழக்கு",
+  "explanationEn": "O.P. Sharma v. State of Punjab & Haryana (2011) held test identification parade is not substantive evidence.",
+  "explanationTa": "O.P. சர்மா வழக்கு: அடையாள அணிவகுப்பு அடிப்படை சான்று அல்ல.",
+  "samacheerRef": null,
+  "memoryTipEn": "TIP not substantive.",
+  "memoryTipTa": "TIP சான்று அல்ல.",
+  "pyqYear": 2024,
+  "isActive": true,
+  "options": [
+   {
+    "id": 3188,
+    "textEn": "Ayyub – Vs – State of UP (AIR – 2002)",
+    "textTa": "ஆயூப் – எதிர் – உத்தர பிரதேச – அரசு (AIR – 2002)",
+    "isCorrect": false,
+    "orderIndex": 0
+   },
+   {
+    "id": 3189,
+    "textEn": "Hitesh Bhatnagar Vs. Deepa Bhatnagar 2011 (3) LW 7",
+    "textTa": "ஷிதேஷ் பட்நகர் எதிர் தீபா பட்நகர் 2011 (3) LW 7",
+    "isCorrect": false,
+    "orderIndex": 1
+   },
+   {
+    "id": 3190,
+    "textEn": "O.P. Sharma & Others Vs. State of Punjab & Haryana (2011) 6 SCC 86",
+    "textTa": "O.P. சர்மா மற்றும் பலர் எதிர் பஞ்சாப் மற்றும் ஹரியான மாநிலம் (2011) 6 SCC 86",
+    "isCorrect": true,
+    "orderIndex": 2
+   },
+   {
+    "id": 3191,
+    "textEn": "Gurudev Singh Vs. State of Madhya Pradesh (2011) 5 SCC 721",
+    "textTa": "குருதேவ் சிங் எதிர் மத்திய பிரதேச மாநிலம் (2011) 5 SCC 721",
+    "isCorrect": false,
+    "orderIndex": 3
+   }
+  ],
+  "createdAt": "2026-10-10T05:00:02.981Z",
+  "updatedAt": "2026-10-10T05:00:02.981Z"
+ }
+]

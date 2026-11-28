@@ -14,8 +14,12 @@ class ApiService {
 
   static const String _tokenKey = 'tnpsc_auth_token';
 
+  // Override at build time, e.g. --dart-define=API_BASE_URL=https://api.example.com
+  static const String _configuredBaseUrl = String.fromEnvironment('API_BASE_URL');
+
   // Automatically adapt base URL depending on platform
   String get baseUrl {
+    if (_configuredBaseUrl.isNotEmpty) return _configuredBaseUrl;
     if (kIsWeb) return 'http://localhost:4000';
     if (Platform.isAndroid) return 'http://10.0.2.2:4000';
     return 'http://localhost:4000';

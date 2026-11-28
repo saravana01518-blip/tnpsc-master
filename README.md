@@ -66,6 +66,32 @@ flutter run
 
 ---
 
+## Deploy the API to Render
+
+The root [`render.yaml`](render.yaml) is a Render Blueprint for `server_py/`.
+
+1. Create a MySQL 8 database with an external provider (Render does not offer
+   managed MySQL). Load [`server_py/db/schema.sql`](server_py/db/schema.sql)
+   once if you want its indexes and generated "one correct option" constraint;
+   startup's `create_all()` only creates the base tables.
+2. In Render, create a new **Blueprint** from this repository. Render reads
+   `render.yaml` at the root and prompts for two values:
+   - `DATABASE_URL` — use the SQLAlchemy form
+     `mysql+pymysql://user:password@host:3306/tnpsc_master?charset=utf8mb4`.
+   - `CORS_ORIGIN` — comma-separated browser origins, or leave empty to allow
+     all origins without credentials.
+3. Render generates `JWT_SECRET` and sets `SEED_DEMO_USERS=false`, so the
+   well-known demo accounts are not created. Register your first account
+   through `/api/auth/register` (or Run `python seed.py` locally with
+   `SEED_DEMO_USERS=true` and point it at the same database).
+
+Render runs `pip install -r requirements.txt` and
+`uvicorn main:app --host 0.0.0.0 --port $PORT`, and checks `/health`, which
+returns 503 if the database is unreachable. Do not use SQLite on Render: its
+disk is ephemeral and the database would be lost on restart.
+
+---
+
 ## Features
 
 - **Bilingual Interface**: Full toggle between English (`EN`), Tamil (`TA`), or Bilingual (`Both`) with Tamil typography via Google Fonts.

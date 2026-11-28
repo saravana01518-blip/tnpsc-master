@@ -181,7 +181,7 @@ SEED_QUESTIONS = [
 ]
 
 
-def seed_database(db: Session):
+def seed_database(db: Session, include_demo_users: bool = True):
     # Ensure tables exist
     Base.metadata.create_all(bind=engine)
 
@@ -231,7 +231,15 @@ def seed_database(db: Session):
                 db.add(models.Option(question_id=q.id, **opt))
     db.commit()
 
-    # 6. Default Admin & Learner test users if none exist
+    # 6. Demo users are opt-in. Production deploys must not ship known passwords.
+    if include_demo_users:
+        _seed_demo_users(db)
+
+    print("Database seeding completed successfully.")
+
+
+def _seed_demo_users(db: Session) -> None:
+    """Create the well-known local admin/learner accounts (development only)."""
     admin_user = db.query(models.User).filter(models.User.email == "admin@tnpsc.local").first()
     if not admin_user:
         admin_id = "admin-demo-id"
@@ -265,8 +273,6 @@ def seed_database(db: Session):
         db.add(models.UserPreference(user_id=learner_id, language_mode="en"))
         db.add(models.UserStats(user_id=learner_id))
         db.commit()
-
-    print("Database seeding completed successfully.")
 
 
 if __name__ == "__main__":

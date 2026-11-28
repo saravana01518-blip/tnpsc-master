@@ -2,6 +2,7 @@ import os
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 import bcrypt
+from dotenv import load_dotenv
 from jose import JWTError, jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -9,8 +10,15 @@ from sqlalchemy.orm import Session
 from database import get_db
 import models
 
-# Config
-SECRET_KEY = os.getenv("JWT_SECRET", "tnpsc-master-secret-key-super-secure-change-in-prod")
+load_dotenv()
+
+# Config — fail fast rather than signing production tokens with a known key.
+SECRET_KEY = os.getenv("JWT_SECRET", "")
+if len(SECRET_KEY) < 32:
+    raise RuntimeError(
+        "JWT_SECRET must be set to a random value of at least 32 characters. "
+        "Copy server_py/.env.example to server_py/.env for local development."
+    )
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_DAYS = 30
 
